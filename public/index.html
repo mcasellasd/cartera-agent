@@ -64,15 +64,6 @@ tbody tr.main:hover,tbody tr.main.open{background:var(--panel2)}
 .rangebar i{position:absolute;top:-3px;width:3px;height:11px;background:var(--acc);border-radius:2px}
 .detail td{background:#f6f8fa;color:var(--dim);font-size:12.5px;text-align:left;white-space:normal;line-height:1.65;padding:14px 12px}
 .detail b{color:var(--txt)}
-.technical-monitor{margin-top:2px}
-.technical-monitor .subline{color:var(--dim);font-size:12px;margin:-7px 0 13px;line-height:1.5}
-.technical-monitor table th,.technical-monitor table td{padding:9px 8px}
-.technical-monitor table th:first-child,.technical-monitor table td:first-child{min-width:125px}
-.technical-monitor .signal{display:inline-block;border-radius:5px;padding:3px 7px;font-size:11px;font-weight:650}
-.technical-monitor .signal.positive{background:#dafbe1;color:#117f34}
-.technical-monitor .signal.neutral{background:#eaeef2;color:var(--dim)}
-.technical-monitor .signal.missing{color:var(--dim);font-weight:400}
-.technical-monitor .available{color:var(--bull)}
 .chartbox{height:520px;position:relative}
 .simgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px 18px;margin-bottom:18px}
 .simrow{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
@@ -99,6 +90,44 @@ tbody tr.main:hover,tbody tr.main.open{background:var(--panel2)}
 .risk-explain>div{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 10px}
 .risk-explain b{display:block;color:var(--txt);font-size:11px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
 .risk-explain strong{display:block;color:var(--txt);font-size:16px;margin-bottom:2px}
+.stress-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}
+.stress-card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:13px}
+.stress-card h3{font-size:13px;margin:0 0 4px;color:var(--txt)}
+.stress-card .stress-loss{font-size:21px;font-weight:650;color:var(--bear);margin:4px 0}
+.stress-card p{font-size:11.5px;color:var(--dim);line-height:1.45;margin:0}
+.risk-table th,.risk-table td{padding:8px 9px}
+.risk-table td:first-child{min-width:170px}
+.risk-badge{display:inline-block;border-radius:12px;padding:3px 8px;font-size:10.5px;font-weight:650}
+.risk-badge.high{background:#ffebe9;color:var(--bear)}
+.fund-valuation-hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:14px;margin-bottom:18px}
+.fund-valuation-call,.fund-valuation-score{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.fund-valuation-call h2{font-size:20px;margin:0 0 7px;letter-spacing:-.02em}
+.fund-valuation-call p{margin:0;color:var(--dim);line-height:1.65}
+.fund-valuation-score{background:#f0f7ff;border-color:#b9d9ff;display:flex;flex-direction:column;justify-content:center}
+.fund-valuation-score strong{font-size:20px;margin:4px 0;color:var(--txt)}
+.fund-valuation-score span{font-size:12px;color:var(--dim)}
+.fund-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.fund-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:11px}
+.fund-card h3{font-size:15px;line-height:1.3;margin:0;color:var(--txt)}
+.fund-card .isin{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--dim);letter-spacing:.03em}
+.fund-card .verdict{border-left:3px solid var(--acc);padding-left:10px;font-size:13px;line-height:1.55}
+.fund-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fund-meta div{background:var(--panel2);border-radius:8px;padding:8px 9px;font-size:12px;color:var(--dim)}
+.fund-meta b{display:block;color:var(--txt);font-size:11px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.fund-ratings{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.fund-rating{border-top:1px solid var(--line);padding-top:7px;font-size:11px;color:var(--dim)}
+.fund-rating strong{display:block;font-size:15px;color:var(--txt)}
+.fund-source{font-size:11px;color:var(--dim);margin-top:auto}
+.fund-source a{color:var(--acc)}
+.fund-valuation-table{min-width:1320px}
+.fund-valuation-table th,.fund-valuation-table td{padding:8px 9px;vertical-align:top;white-space:nowrap}
+.fund-valuation-table td:nth-child(2),.fund-valuation-table td:nth-child(3){white-space:normal;min-width:145px}
+.fund-valuation-table .isin{font-size:10px}
+.fund-valuation-table .fund-selected{background:#f0f7ff}
+@media(max-width:720px){.fund-valuation-hero{grid-template-columns:1fr}.fund-ratings{grid-template-columns:repeat(2,1fr)}}
+.risk-badge.medium{background:#fff8e6;color:#855b12}
+.risk-badge.low{background:#dafbe1;color:#117f34}
+.risk-foot{font-size:11.5px;color:var(--dim);line-height:1.55;margin-top:12px}
 .scenario-action{display:flex;justify-content:flex-end;margin:-8px 0 18px}
 .analysis-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--acc);border:1px solid var(--acc);color:#fff;border-radius:8px;padding:8px 12px;font:600 12px/1.2 inherit;white-space:nowrap;cursor:pointer}
 .analysis-btn:hover{filter:brightness(1.08)}
@@ -466,6 +495,7 @@ body.chat-open #chat{transform:none}
 .macro-real-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.macro-real-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}.macro-real-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.macro-real-card h3{font-size:13px;margin:0;line-height:1.3}.macro-real-card .real-status{font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;white-space:nowrap}.real-status.ok{color:var(--bull)}.real-status.watch{color:var(--base)}.real-status.alert{color:var(--bear)}.real-status.unknown{color:var(--dim)}.macro-metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.macro-metric label{display:block;color:var(--dim);font-size:10px;text-transform:uppercase;letter-spacing:.05em}.macro-metric strong{display:block;font-size:19px;letter-spacing:-.03em;margin-top:2px}.macro-metric small{display:block;color:var(--dim);font-size:10px;margin-top:2px}.macro-reason{color:var(--dim);font-size:11px;line-height:1.45;margin:13px 0 0;border-top:1px solid var(--line);padding-top:10px}.macro-reason b{color:var(--txt)}.macro-card-guide{border-top:1px solid var(--line);margin-top:11px;padding-top:9px}.macro-card-guide summary{cursor:pointer;color:var(--acc);font-size:11px;font-weight:700}.macro-card-guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.macro-card-guide-item{background:var(--panel2);border-radius:8px;padding:8px;font-size:10.5px;line-height:1.45;color:var(--dim)}.macro-card-guide-item b{display:block;color:var(--txt);font-size:10px;margin-bottom:2px}.macro-card-guide-item span{display:block}.macro-sentiment-card{border-top:3px solid var(--acc)}.macro-derived-label{display:block;color:var(--dim);font-size:10px;margin-top:3px}.macro-sentiment-score{display:flex;align-items:baseline;gap:9px;margin-top:13px}.macro-sentiment-score strong{font-size:24px;letter-spacing:-.04em;white-space:nowrap}.macro-sentiment-score span{color:var(--dim);font-size:11px;line-height:1.45}.macro-sentiment-components{display:grid;gap:6px;margin-top:12px}.macro-sentiment-component{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;background:var(--panel2);border-radius:8px;padding:8px;font-size:10.5px}.macro-sentiment-component b{display:block;color:var(--txt);font-size:10.5px}.macro-sentiment-component span{display:block;color:var(--dim);margin-top:2px}.macro-sentiment-component em{font-style:normal;font-size:9px}.macro-source-list{border-top:1px solid var(--line);margin-top:10px;padding-top:8px;color:var(--dim);font-size:10px;line-height:1.5}.macro-source-list a{color:var(--acc);text-decoration:none}.macro-source-list a:hover{text-decoration:underline}.macro-real-chart{height:330px;position:relative}.macro-real-card .source-link{display:block;color:var(--acc);font-size:10px;margin-top:10px;text-decoration:none}.macro-real-card .source-link:hover{text-decoration:underline}
 .macro-future-card{border-top:3px solid #8250df}.macro-future-score{display:flex;align-items:baseline;gap:9px;margin-top:13px}.macro-future-score strong{font-size:23px;letter-spacing:-.04em}.macro-future-score span{color:var(--dim);font-size:11px}.macro-future-signals{display:grid;gap:5px;margin-top:12px}.macro-future-signal{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:7px;background:var(--panel2);font-size:10.5px}.macro-future-signal span{color:var(--dim)}
 .macro-outlook{border:1px solid var(--line);border-left:3px solid var(--dim);border-radius:9px;background:var(--panel2);margin-top:11px;padding:9px 10px}.macro-outlook.outlook-negative{border-left-color:var(--bear)}.macro-outlook.outlook-caution{border-left-color:var(--base)}.macro-outlook.outlook-supportive{border-left-color:var(--bull)}.macro-outlook.outlook-stable{border-left-color:var(--dim)}.macro-outlook-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:10.5px}.macro-outlook-head b{color:var(--txt)}.macro-outlook-head span{color:var(--dim);text-align:right}.macro-outlook-horizons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.macro-outlook-horizons>div{background:var(--panel);border-radius:7px;padding:7px}.macro-outlook-horizons small{display:block;color:var(--dim);font-size:9px;text-transform:uppercase;letter-spacing:.05em}.macro-outlook-horizons strong{display:block;color:var(--txt);font-size:10.5px;margin-top:2px}.macro-outlook-horizons p{color:var(--dim);font-size:10px;line-height:1.4;margin:4px 0 0}.macro-outlook-details{margin-top:8px}.macro-outlook-details summary{cursor:pointer;color:var(--acc);font-size:10px;font-weight:700}.macro-outlook-evidence-list{display:grid;gap:4px;margin-top:7px}.macro-outlook-evidence{display:flex;justify-content:space-between;gap:8px;font-size:9.5px;line-height:1.35}.macro-outlook-evidence b{color:var(--txt)}.macro-outlook-evidence span{color:var(--dim);text-align:right}.macro-outlook-details p{color:var(--dim);font-size:9.5px;line-height:1.4;margin:7px 0 0}.macro-outlook-details p b{color:var(--txt)}.macro-outlook-empty{color:var(--dim);font-size:9.5px}
+.election-hero{display:grid;grid-template-columns:1.35fr .65fr;gap:14px;margin-bottom:14px}.election-call,.election-score,.election-panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}.election-call{border-left:4px solid #8250df}.election-kicker{color:#8250df;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.election-call h2{font-size:20px;line-height:1.2;margin:7px 0}.election-call p,.election-panel p{color:var(--dim);font-size:12px;line-height:1.55;margin:7px 0}.election-score{display:flex;flex-direction:column;justify-content:center}.election-score strong{font-size:24px;letter-spacing:-.04em}.election-score small{color:var(--dim);font-size:11px}.election-badge{display:inline-block;width:max-content;border-radius:13px;padding:4px 8px;font-size:10.5px;font-weight:700;background:#f0e9ff;color:#6e40a8;margin-bottom:9px}.election-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.election-panel h3{font-size:13px;margin:0 0 6px}.election-panel ul{padding-left:18px;margin:8px 0 0;color:var(--dim);font-size:11.5px;line-height:1.55}.election-table{width:100%;border-collapse:collapse;font-size:11.5px}.election-table th,.election-table td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.election-table th{color:var(--dim);font-size:10px;text-transform:uppercase;letter-spacing:.05em}.election-table td:last-child,.election-table th:last-child{text-align:right}.election-sensitivity{font-weight:700}.election-sensitivity.high{color:var(--bear)}.election-sensitivity.medium{color:var(--base)}.election-sensitivity.low{color:var(--bull)}.election-note{background:#fff8e6;border:1px solid #ffe1b5;color:#855b12;border-radius:10px;padding:11px 13px;font-size:11.5px;line-height:1.55}.election-meta{color:var(--dim);font-size:10.5px;margin-top:12px}
 @media(max-width:1050px){.macro-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:900px){.macro-real-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.macro-guide-grid,.macro-glossary{grid-template-columns:1fr}}
@@ -494,7 +524,9 @@ body.chat-open #chat{transform:none}
   <button class="tab" role="tab" id="tab-btn-analisi" data-tab="analisi" aria-selected="false" aria-controls="tab-analisi">Anàlisi</button>
   <button class="tab" role="tab" id="tab-btn-noticies" data-tab="noticies" aria-selected="false" aria-controls="tab-noticies">Notícies</button>
   <button class="tab" role="tab" id="tab-btn-consell" data-tab="consell" aria-selected="false" aria-controls="tab-consell">Consell</button>
+  <button class="tab" role="tab" id="tab-btn-midterms" data-tab="midterms" aria-selected="false" aria-controls="tab-midterms">Escenari midterms</button>
   <button class="tab" role="tab" id="tab-btn-macro" data-tab="macro" aria-selected="false" aria-controls="tab-macro">Risc macro</button>
+  <button class="tab" role="tab" id="tab-btn-valoracio" data-tab="valoracio" aria-selected="false" aria-controls="tab-valoracio">Valoració de fons</button>
 </div>
 
 <div class="controls">
@@ -504,7 +536,7 @@ body.chat-open #chat{transform:none}
     <button data-h="2">Llarg · 5 anys</button>
   </div>
   <select id="cat"><option value="">Totes les categories</option></select>
-  <select id="typ"><option value="">ETFs i fons</option><option value="ETF">Només ETFs</option><option value="Fons">Només fons</option></select>
+  <select id="typ"><option value="">Totes les posicions</option><option value="ETF">Només ETFs</option><option value="Fons">Només fons</option><option value="R. Fixa">Només R. Fixa</option><option value="Acció">Només accions</option><option value="Cripto">Només cripto</option></select>
   <input type="text" id="q" placeholder="Cerca…" style="flex:1;min-width:130px">
 </div>
 
@@ -514,10 +546,11 @@ body.chat-open #chat{transform:none}
   <div class="stats-title">Rendiment actual</div>
   <div class="kpis">
     <div class="kpi"><div class="lab">Posicions</div><div class="val" id="k1">—</div><div class="pct" id="k1_period">—</div></div>
-    <div class="kpi"><div class="lab" id="k_initial_label">Capital inicial · 31/12/21</div><div class="val" id="k_initial">—</div><div class="pct" id="k_initial_period">—</div></div>
+    <div class="kpi"><div class="lab" id="k_initial_label">Fons no monetaris</div><div class="val" id="k_initial">—</div><div class="pct" id="k_initial_period">—</div></div>
     <div class="kpi"><div class="lab">Cost total invertit</div><div class="val" id="k_cost">—</div><div class="pct" id="k_cost_period">—</div></div>
     <div class="kpi"><div class="lab">Valor de mercat actual</div><div class="val" id="k_val">—</div><div class="pct" id="k_val_period">—</div></div>
     <div class="kpi"><div class="lab">Efectiu disponible</div><div class="val" id="k_cash">—</div><div class="pct" id="k_cash_period">—</div></div>
+    <div class="kpi"><div class="lab">Fons monetaris</div><div class="val" id="k_moneyfunds">—</div><div class="pct" id="k_moneyfunds_period">—</div></div>
     <div class="kpi"><div class="lab">Patrimoni total</div><div class="val" id="k_total">—</div><div class="pct" id="k_total_period">—</div></div>
     <div class="kpi"><div class="lab">Guany / Pèrdua (€)</div><div class="val" id="k_pnl">—</div><div class="pct" id="k_pnl_period">—</div></div>
     <div class="kpi"><div class="lab">Guany / Pèrdua (%)</div><div class="val" id="k_pnlp">—</div><div class="pct" id="k_pnlp_period">—</div></div>
@@ -555,19 +588,6 @@ body.chat-open #chat{transform:none}
       <h2>Perdedores diàries</h2>
       <div class="ranking-list" id="losers-list"></div>
     </div>
-  </div>
-</div>
-
-<div class="panel technical-monitor" id="technical-monitor">
-  <h2>Monitor dels ETF</h2>
-  <p class="subline">Vista inspirada en el monitor de TradingView. El dashboard conserva ara el preu i el rendiment anual; les mètriques que requereixen historial diari apareixen com a <b>N/D</b> fins que s’hi connecti aquesta sèrie.</p>
-  <div class="table-wrap">
-    <table id="tbl-etf-monitor">
-      <thead><tr>
-        <th>ETF</th><th>Preu</th><th>1M</th><th>3M</th><th>1A</th><th>RSI</th><th>Tendència</th><th>Estat</th>
-      </tr></thead>
-      <tbody></tbody>
-    </table>
   </div>
 </div>
 
@@ -682,9 +702,12 @@ body.chat-open #chat{transform:none}
       </label>
       <label>Tipus
         <select id="news-type">
-          <option value="">ETFs i fons</option>
+          <option value="">Totes les posicions</option>
           <option value="ETF">Només ETFs</option>
           <option value="Fons">Només fons</option>
+          <option value="R. Fixa">Només R. Fixa</option>
+          <option value="Acció">Només accions</option>
+          <option value="Cripto">Només cripto</option>
         </select>
       </label>
     </div>
@@ -708,6 +731,16 @@ body.chat-open #chat{transform:none}
     </div>
   </div>
 </div><!-- /tab-consell -->
+
+<div id="tab-midterms" role="tabpanel" aria-labelledby="tab-btn-midterms" hidden>
+  <div class="election-hero">
+    <section class="election-call"><div class="election-kicker">Hipòtesi condicional · 3 de novembre</div><h2>Trump perd les eleccions midterm</h2><p><b>Lectura inicial:</b> assumeixo que els republicans perden el control d’almenys una cambra i apareix un govern dividit. Això no implica automàticament una caiguda de la borsa: pot reduir la capacitat d’aprovar noves mesures, però també augmentar la incertesa sobre aranzels, despesa i regulació.</p><p><b>Consell de cartera:</b> no fer un moviment únic pel titular. Prioritzar diversificació, revisar la concentració en growth/temàtics i esperar confirmació en tipus, dòlar, crèdit i revisions de beneficis.</p></section>
+    <section class="election-score"><span class="election-badge">Escenari, no predicció</span><strong>Prudència selectiva</strong><small>Acció base: mantenir el nucli; reduir només concentracions excessives o si els indicadors confirmen l’impacte.</small></section>
+  </div>
+  <div class="election-grid"><section class="election-panel"><h3>Canals potencialment favorables</h3><ul><li>Menys capacitat per a un impuls fiscal sobtat podria moderar tipus i donar suport a durades llargues, si la inflació baixa.</li><li>Un Congrés dividit pot limitar canvis regulatoris ràpids.</li><li>La diversificació internacional pot ajudar si el dòlar o els actius EUA perden lideratge.</li></ul></section><section class="election-panel"><h3>Canals de risc</h3><ul><li>Bloqueig polític i negociacions pressupostàries poden elevar la volatilitat.</li><li>Aranzels, energia i defensa poden canviar de preu segons el resultat i la resposta política.</li><li>Growth, IA, small caps i blockchain són més sensibles a tipus, liquiditat i sentiment.</li></ul></section><section class="election-panel"><h3>Què confirmaria la lectura</h3><ul><li>Moviment persistent del Treasury 10 anys, VIX i dòlar durant diverses sessions.</li><li>Obertura de spreads high yield i pitjors revisions de beneficis.</li><li>Debilitat conjunta de small caps, semiconductors i consum cíclic.</li></ul></section></div>
+  <section class="election-panel"><h3>Aplicació a la cartera actual</h3><p>Mapa qualitatiu de sensibilitat al mecanisme de l’escenari. No és una estimació de pèrdua ni una recomanació automàtica de compra o venda.</p><div class="table-wrap"><table class="election-table"><thead><tr><th>Posició</th><th>Pes</th><th>Sensibilitat</th><th>Lectura sota l’escenari</th></tr></thead><tbody id="midterms-positions"></tbody></table></div><div class="election-meta" id="midterms-meta">Carregant la cartera…</div></section>
+  <div class="election-note"><b>Regla d’actuació:</b> si només hi ha soroll polític, mantenir el pla. Si durant 2–4 setmanes coincideixen crèdit més car, tipus reals a l’alça i revisions de beneficis pitjors, reavaluar concentracions abans d’afegir risc. La fiscalitat i el mandat personal poden canviar completament la decisió.</div>
+</div><!-- /tab-midterms -->
 
 <div id="tab-macro" role="tabpanel" aria-labelledby="tab-btn-macro" hidden>
   <div class="macro-hero">
@@ -792,6 +825,17 @@ body.chat-open #chat{transform:none}
   <div class="macro-footer" style="margin-top:14px;background:#ddf4ff;border-color:#b9e2ff;color:#0969da"><b>Fonts:</b> les dades es descarreguen de fonts oficials en obrir aquesta pestanya: FRED per als indicadors macro i Caldara–Iacoviello per al GPR. Cada targeta enllaça amb la seva sèrie original. La New York Fed utilitza el diferencial 10 anys − 3 mesos per estimar la probabilitat de recessió a 12 mesos; aquí es mostra el diferencial, no la probabilitat del model.</div>
 </div><!-- /tab-macro -->
 
+<div id="tab-valoracio" role="tabpanel" aria-labelledby="tab-btn-valoracio" hidden>
+  <div class="fund-valuation-hero">
+    <section class="fund-valuation-call"><div class="macro-kicker">Proposta de la Hoja1</div><h2>Valoració de fons</h2><p>Comparativa basada en les dades de la fulla de càlcul: pesos proposats, import, risc, cost i mètriques històriques. Els pesos del 0% es mostren per deixar clar quins fons no formen part de la proposta.</p></section>
+    <section class="fund-valuation-score"><span>Proposta total</span><strong>900.000 € invertits · 100.000 € líquids</strong><span>Capital de referència: 1.000.000 €. Les mètriques agregades de la fila TOTAL no s’utilitzen si no quadren amb els pesos dels fons.</span></section>
+  </div>
+  <div class="info"><b>Font:</b> <a href="https://docs.google.com/spreadsheets/d/11736YiG5SqgqJHzGN2uFyz4qDEPuWzANxF8CBrBDrmo/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Google Sheets · Hoja1</a> · preus i mètriques amb data 18/08/2026. Es reprodueixen les cel·les de la proposta; els camps buits es mostren com <b>N/D</b>.</div>
+  <div class="scenario-action"><button class="btn" id="fund-valuation-chat" type="button">Analitza aquesta proposta al xat</button></div>
+  <div class="fund-cards" id="fund-valuation-cards"></div>
+  <div class="panel" style="margin-top:14px"><h2>Combinació que estudiaria</h2><p class="sub">Per simplificar: un nucli global; afegir Europa, Japó o ex-EUA només si es busca deliberadament una desviació regional. El Fidelity S&amp;P 500 és eficient en cost, però és sobretot un reforç dels EUA, no una nova font de diversificació.</p><div class="warn" style="margin:12px 0 0"><b>Limitació important:</b> no s’ha analitzat el preu de compra a la teva plataforma, el mínim d’entrada, la fiscalitat concreta ni si la classe institucional és accessible. Cal confirmar-ho abans de fer un traspàs.</div></div>
+</div><!-- /tab-valoracio -->
+
 <div class="warn">
   <strong>Avís.</strong> Això no és assessorament financer ni fiscal. Els percentils són una distribució orientativa calculada amb hipòtesis de retorn, volatilitat i correlació documentades — no prediccions, probabilitats de guany ni objectius de preu. No incorporen explícitament divises, impostos ni canvis futurs de valoració.
 </div>
@@ -835,18 +879,31 @@ let newsLoaded=false, newsProduct='', newsType='';
 const HZ=["6 mesos","2 anys","5 anys"];
 
 const f=(n,d=2)=>Number(n).toLocaleString("ca-ES",{minimumFractionDigits:d,maximumFractionDigits:d});
-const pc=v=>(v>=0?"+":"")+v.toFixed(1)+"%";
+const fixed=(v,d=2,fallback="n/d")=>v===null||v===undefined||!Number.isFinite(Number(v))?fallback:Number(v).toFixed(d);
+const pc=v=>Number.isFinite(Number(v))?(Number(v)>=0?"+":"")+fixed(v,1):"n/d";
 const cls=v=>v>=0?"pos":"neg";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const tagClass=type=>String(type||"").toLowerCase();
 
 async function apiFetch(url, options) {
-  const response = await fetch(url, options);
+  const request = {...(options || {}), headers: {...((options || {}).headers || {})}};
+  if (String(request.method || 'GET').toUpperCase() !== 'GET') {
+    const csrf = document.cookie.split(';').map(v=>v.trim()).find(v=>v.startsWith('cartera_csrf='))?.split('=').slice(1).join('=');
+    if (csrf) request.headers['X-CSRF-Token'] = decodeURIComponent(csrf);
+  }
+  const response = await fetch(url, request);
   if (response.status === 401) {
     window.location.href = '/password.html';
     throw new Error('La sessió ha caducat.');
   }
   return response;
+}
+function safeUrl(value){
+  try { const url=new URL(String(value),window.location.origin); return url.protocol==='https:' ? url.href : ''; }
+  catch (_) { return ''; }
+}
+function safeRichText(value){
+  return esc(value).replace(/&lt;b&gt;/g,'<b>').replace(/&lt;\/b&gt;/g,'</b>');
 }
 
 function formatData(iso) {
@@ -874,7 +931,11 @@ function mostraDatesPreus() {
 // ===========================================================================
 function carregaDades() {
   return apiFetch("/api/portfolio")
-    .then(r=>{ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+    .then(async r=>{
+      const payload = await r.json().catch(()=>null);
+      if(!r.ok) throw new Error(payload?.error || ("HTTP "+r.status));
+      return payload;
+    })
     .then(p=>{
       P=p; D=p.posicions; EXLAB=p.exLabels; EXCOL=p.exColors; DUPS=p.duplicats;
       document.getElementById("ncount").textContent=D.length;
@@ -903,6 +964,7 @@ function carregaDades() {
       buildSim();
       render();
       renderMacroExposure();
+      renderMidtermScenario();
       newsLoaded=false;
       if(!msgs.children.length) benvinguda();
     })
@@ -931,8 +993,9 @@ async function carregaNoticies() {
     const articles=data.articles || [];
     status.textContent=articles.length ? `${articles.length} titulars · actualitzat ara · ${data.coverage} valors consultats · ${data.directSourcesUsed || 0} fonts directes disponibles` : 'No s’han trobat titulars recents per als valors visibles.';
     grid.innerHTML=articles.map(a=>{
-      const source=a.sourceUrl ? `<a href="${esc(a.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(a.source)}</a>` : esc(a.source);
-      return `<article class="news-card"><div class="news-meta"><span class="news-ticker">${esc(a.ticker)}</span><span>${source} · ${esc(formatNewsDate(a.publishedAt))}</span></div><h3><a href="${esc(a.link)}" target="_blank" rel="noopener noreferrer">${esc(a.title)}</a></h3></article>`;
+      const sourceUrl=safeUrl(a.sourceUrl), link=safeUrl(a.link);
+      const source=sourceUrl ? `<a href="${sourceUrl}" target="_blank" rel="noopener noreferrer">${esc(a.source)}</a>` : esc(a.source);
+      return `<article class="news-card"><div class="news-meta"><span class="news-ticker">${esc(a.ticker)}</span><span>${source} · ${esc(formatNewsDate(a.publishedAt))}</span></div><h3>${link ? `<a href="${link}" target="_blank" rel="noopener noreferrer">${esc(a.title)}</a>` : esc(a.title)}</h3></article>`;
     }).join('') || '<div class="news-empty">Prova d’ampliar els filtres o actualitza més tard.</div>';
     newsLoaded=true;
   } catch (error) { status.textContent=error.message; grid.innerHTML='<div class="news-empty">El proveïdor de notícies no respon. Torna-ho a provar més tard.</div>'; }
@@ -1064,7 +1127,7 @@ function renderConsell(data,fromLocal=false) {
   '</section>';
   const cards=data.markets.map(market=>{
     const band=market.suggestedBandPct;
-    const sources=(market.sources || []).map(source=>'<a href="'+esc(source.url)+'" target="_blank" rel="noopener noreferrer">'+esc(source.title)+'</a>'+ (source.date ? ' · '+esc(source.date) : '')).join('<br>');
+    const sources=(market.sources || []).map(source=>{const url=safeUrl(source.url); return (url?'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+esc(source.title)+'</a>':esc(source.title))+(source.date ? ' · '+esc(source.date) : '');}).join('<br>');
     const prompt='Investiga el mercat '+market.label+' a partir de l’informe de consell actual. '+
       'Visió estratègica: '+etiquetaConsell(market.strategicView)+'. Visió tàctica: '+etiquetaConsell(market.tacticalView)+'. '+
       'Tesi: '+market.thesis+' Exposició actual calculada: '+percentConsell(market.currentExposurePct)+'. '+
@@ -1277,9 +1340,10 @@ function renderScenarioMethod(portfolio, visible, investedValue, totalValue){
   const meta=P?.meta?.scenarios;
   const body=document.getElementById("scenario-method-body");
   if(!meta){body.textContent="Metodologia no disponible.";return;}
-  const sources=(meta.sources||[]).map(source=>
-    `<li><a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.title)}</a>: ${esc(source.use)}</li>`
-  ).join("");
+  const sources=(meta.sources||[]).map(source=>{
+    const url=safeUrl(source.url);
+    return `<li>${url?`<a href="${url}" target="_blank" rel="noopener noreferrer">${esc(source.title)}</a>`:esc(source.title)}: ${esc(source.use)}</li>`;
+  }).join("");
   const moneyImpact=value=>{
     if(!Number.isFinite(value)||!investedValue) return "—";
     const euros=investedValue*value/100;
@@ -1296,9 +1360,9 @@ function renderScenarioMethod(portfolio, visible, investedValue, totalValue){
       <div><b>Escenari advers · P10</b><strong>${portfolio?pc(portfolio.lower):"—"} · ${portfolio?moneyImpact(portfolio.lower):"—"}</strong>En el model, 1 de cada 10 resultats seria pitjor i 9 de cada 10 seria millor.</div>
       <div><b>Escenari central · P50</b><strong>${portfolio?pc(portfolio.central):"—"} · ${portfolio?moneyImpact(portfolio.central):"—"}</strong>És el punt del mig: la meitat dels resultats quedarien per sota i l'altra meitat per sobre.</div>
       <div><b>Escenari favorable · P90</b><strong>${portfolio?pc(portfolio.upper):"—"} · ${portfolio?moneyImpact(portfolio.upper):"—"}</strong>En el model, només 1 de cada 10 resultats seria millor. No és un objectiu de rendiment.</div>
-      <div><b>Volatilitat anual estimada</b><strong>${portfolio?portfolio.volatility.toFixed(1)+"%":"—"}</strong>Mesura la intensitat de les oscil·lacions assumides. Com més alta, més amplis són els escenaris; no és una pèrdua màxima.</div>
-      <div><b>Amplada del rang P10–P90</b><strong>${portfolio?(portfolio.upper-portfolio.lower).toFixed(1)+" punts":"—"}</strong>Resumeix la incertesa: un rang més ample significa menys precisió sobre el resultat futur.</div>
-      <div><b>Qualitat de les estimacions</b><strong>${portfolio?portfolio.coverage.toFixed(0)+"% cobert":"—"}</strong>${lowConfidenceShare.toFixed(0)}% del valor usa proxies de confiança baixa; cal interpretar-lo amb més prudència.</div>
+      <div><b>Volatilitat anual estimada</b><strong>${portfolio?fixed(portfolio.volatility,1,"n/d")+"%":"—"}</strong>Mesura la intensitat de les oscil·lacions assumides. Com més alta, més amplis són els escenaris; no és una pèrdua màxima.</div>
+      <div><b>Amplada del rang P10–P90</b><strong>${portfolio?fixed(portfolio.upper-portfolio.lower,1,"n/d")+" punts":"—"}</strong>Resumeix la incertesa: un rang més ample significa menys precisió sobre el resultat futur.</div>
+      <div><b>Qualitat de les estimacions</b><strong>${portfolio?fixed(portfolio.coverage,0,"n/d")+"% cobert":"—"}</strong>${fixed(lowConfidenceShare,0,"0")}% del valor usa proxies de confiança baixa; cal interpretar-lo amb més prudència.</div>
     </div>
     <p><b>Dades i hipòtesis:</b> les referències de mercat es van revisar el ${esc(formatData(meta.asOf))}. El TER es resta del rendiment central. En canvi, la volatilitat —quant pot oscil·lar cada producte— i la correlació —quant tendeixen a moure's junts— són estimacions del model, no dades observades en temps real.</p>
     ${horizon?.description?`<p><b>Per què aquest horitzó:</b> ${esc(horizon.description)}</p>`:""}
@@ -1306,30 +1370,8 @@ function renderScenarioMethod(portfolio, visible, investedValue, totalValue){
     <p><b>Què no cobreix:</b> ${(meta.limitations||[]).map(esc).join(" ")}</p>`;
 }
 
-function renderTechnicalMonitor(){
-  const body=document.querySelector('#tbl-etf-monitor tbody');
-  if(!body) return;
-  const etfs=D.filter(position=>position.type==='ETF');
-  body.innerHTML=etfs.map(d=>{
-    const price=d.price==null ? '<span class="signal missing">N/D</span>' : `${esc(d.cur||'€')}${f(d.price,d.price>500?0:2)}`;
-    const annual=d.y1==null ? '<span class="signal missing">N/D</span>' : `<span class="${d.y1>=0?'pos':'neg'}">${d.y1>=0?'+':''}${d.y1.toFixed(1)}%</span>`;
-    const missing='<span class="signal missing">N/D</span>';
-    return `<tr>
-      <td><span class="tk">${esc(d.ticker)}</span><span class="nm"><br>${esc(d.name||'')}</span></td>
-      <td>${price}<span class="pct">${esc(d.date||'')}</span></td>
-      <td>${missing}</td>
-      <td>${missing}</td>
-      <td>${annual}</td>
-      <td>${missing}</td>
-      <td>${missing}</td>
-      <td>${missing}</td>
-    </tr>`;
-  }).join('') || '<tr><td colspan="8" class="muted">No hi ha ETF visibles.</td></tr>';
-}
-
 function render(){
   const r=rows(), tbPos=document.querySelector("#tbl-pos tbody"), tbPrev=document.querySelector("#tbl-prev tbody");
-  renderTechnicalMonitor();
   tbPos.innerHTML="";
   tbPrev.innerHTML="";
   document.getElementById("ncount").textContent=r.length;
@@ -1337,11 +1379,13 @@ function render(){
   r.forEach(d=>{
     const pnl = (d.valueTotal!=null && d.costTotal!=null) ? d.valueTotal - d.costTotal : null;
     const pnlPct = (pnl!=null && d.costTotal) ? pnl/d.costTotal*100 : null;
-    const pnlHtml = pnl!=null
-      ? `<span class="${cls(pnl)}">${pnl>=0?'+':''}${f(pnl,0)} €</span><span class="pct ${cls(pnl)}">${pnlPct>=0?'+':''}${pnlPct.toFixed(1)}%</span>`
+    const pnlHtml = pnl!=null && pnlPct!=null
+      ? `<span class="${cls(pnl)}">${pnl>=0?'+':''}${f(pnl,0)} €</span><span class="pct ${cls(pnl)}">${pnlPct>=0?'+':''}${fixed(pnlPct,1)}%</span>`
+      : pnl!=null
+        ? `<span class="${cls(pnl)}">${pnl>=0?'+':''}${f(pnl,0)} €</span><span class="pct muted">n/d</span>`
       : `<span class="muted">—</span>`;
     const periodHtml = d.periodChangeValue!=null && d.periodChangePct!=null
-      ? `<span class="${cls(d.periodChangeValue)}">${d.periodApproximate?'≈ ':''}${d.periodChangeValue>=0?'+':''}${f(d.periodChangeValue,0)} €</span><span class="pct ${cls(d.periodChangePct)}">${esc(d.periodLabel)} · ${d.periodChangePct>=0?'+':''}${d.periodChangePct.toFixed(2)}%</span>`
+      ? `<span class="${cls(d.periodChangeValue)}">${d.periodApproximate?'≈ ':''}${d.periodChangeValue>=0?'+':''}${f(d.periodChangeValue,0)} €</span><span class="pct ${cls(d.periodChangePct)}">${esc(d.periodLabel)} · ${d.periodChangePct>=0?'+':''}${fixed(d.periodChangePct,2)}%${d.periodReferenceDate?` · ref. ${esc(d.periodReferenceDate)}`:""}</span>`
       : `<span class="muted">n/d</span>`;
 
     // Row for tbl-pos
@@ -1355,10 +1399,10 @@ function render(){
       <td>${d.valueTotal!=null?f(d.valueTotal,0)+' €':'<span class="muted">—</span>'}</td>
       <td>${periodHtml}</td>
       <td>${pnlHtml}</td>
-      <td class="hide-s">${d.ter!==null?d.ter.toFixed(2)+"%":'<span class="muted">n/d</span>'}<span class="pct">${esc(d.aum)}</span></td>
+      <td class="hide-s">${Number.isFinite(Number(d.ter))?Number(d.ter).toFixed(2)+"%":'<span class="muted">n/d</span>'}<span class="pct">${esc(d.aum)}</span></td>
       <td><button class="analysis-btn row-analysis" type="button" aria-label="Analitza ${esc(d.ticker)} al xat">Analitza</button></td>`;
     const detPos=document.createElement("tr"); detPos.className="detail"; detPos.style.display="none";
-    detPos.innerHTML=`<td colspan="9">${d.note}</td>`;
+    detPos.innerHTML=`<td colspan="9">${safeRichText(d.note)}</td>`;
 
     // Row for tbl-prev
     const trPrev=document.createElement("tr"); trPrev.className="main";
@@ -1371,7 +1415,7 @@ function render(){
       <td class="bull">${tgt(d,2)}</td>
       <td><button class="analysis-btn row-analysis" type="button" aria-label="Analitza ${esc(d.ticker)} al xat">Analitza</button></td>`;
     const detPrev=document.createElement("tr"); detPrev.className="detail"; detPrev.style.display="none";
-    detPrev.innerHTML=`<td colspan="6">${d.note}</td>`;
+    detPrev.innerHTML=`<td colspan="6">${safeRichText(d.note)}</td>`;
 
     const setupAnalysisBtn = (btn) => {
       btn.onclick=e=>{
@@ -1403,32 +1447,55 @@ function render(){
   const asOf=shortDate(P?.meta?.actualitzat);
   document.getElementById("k1_period").textContent=`Actualitzat ${asOf}`;
   const selectedType=document.getElementById("typ").value;
-  const initialMeta=selectedType==='ETF'
-    ? (P?.meta?.initialInvestmentByType?.ETF || null)
-    : (P?.meta?.initialInvestment || null);
-  const initialInvestment=Number(initialMeta?.value);
-  document.getElementById("k_initial").textContent=Number.isFinite(initialInvestment)?f(initialInvestment,0)+' €':'—';
-  document.getElementById("k_initial_label").textContent=selectedType==='ETF'?'Capital inicial ETF':'Capital inicial';
-  document.getElementById("k_initial_period").textContent=selectedType==='ETF'
-    ? `${shortDate(initialMeta?.date)}–${shortDate(initialMeta?.endDate)} · ${Number(initialMeta?.purchases)||0} primeres compres`
-    : shortDate(initialMeta?.date);
-
   // KPIs financers reals
   const allD = r;
+  const initialMeta = selectedType === 'ETF'
+    ? (P?.meta?.initialInvestmentByType?.ETF || null)
+    : null;
+  const fundsVisibleForKpi = selectedType === '' || selectedType === 'Fons'
+    ? allD.filter(d => d.type === 'Fons')
+    : [];
+  const nonMonetaryFundsValue = fundsVisibleForKpi
+    .filter(d => d.cat !== 'Fons monetari')
+    .reduce((sum, d) => sum + (Number(d.valueTotal) || 0), 0);
+  const monetaryFundsValue = fundsVisibleForKpi
+    .filter(d => d.cat === 'Fons monetari')
+    .reduce((sum, d) => sum + (Number(d.valueTotal) || 0), 0);
+  const fixedIncomeValue = allD
+    .filter(d => d.type === 'R. Fixa')
+    .reduce((sum, d) => sum + (Number(d.valueTotal) || 0), 0);
+  const initialInvestment = selectedType === 'ETF'
+    ? Number(initialMeta?.value)
+    : selectedType === 'R. Fixa'
+      ? fixedIncomeValue
+      : nonMonetaryFundsValue;
+  document.getElementById("k_initial").textContent=Number.isFinite(initialInvestment)?f(initialInvestment,0)+' €':'—';
+  document.getElementById("k_initial_label").textContent=selectedType==='ETF'
+    ? 'Capital inicial ETF'
+    : selectedType==='R. Fixa'
+      ? 'R. Fixa'
+      : 'Fons no monetaris';
+  document.getElementById("k_initial_period").textContent=selectedType==='ETF'
+    ? `${shortDate(initialMeta?.date)}–${shortDate(initialMeta?.endDate)} · ${Number(initialMeta?.purchases)||0} primeres compres`
+    : `Valor actual · ${asOf} · Google Sheets`;
+  document.getElementById("k_moneyfunds").textContent=f(monetaryFundsValue,0)+' €';
+  document.getElementById("k_moneyfunds_period").textContent=`Valor actual · ${asOf}`;
+  document.getElementById("k_moneyfunds").closest('.kpi').style.display=selectedType==='ETF'||selectedType==='R. Fixa'?'none':'';
   const totalCost = allD.reduce((s,d)=>s+(d.costTotal||0),0);
   const investedVal = allD.reduce((s,d)=>s+(d.valueTotal||0),0);
   const cashValue = Number(P?.meta?.cashValue) || 0;
   const totalVal = investedVal + cashValue;
-  const fundsMonthly = selectedType === 'Fons'
-    ? allD.filter(d=>d.type==='Fons'&&d.monthChangeValue!=null&&d.monthChangePct!=null)
+  const weeklyType = selectedType === 'R. Fixa' ? 'R. Fixa' : 'Fons';
+  const fundsWeekly = selectedType === 'Fons' || selectedType === 'R. Fixa'
+    ? allD.filter(d=>d.type===weeklyType&&d.periodChangeValue!=null&&d.periodChangePct!=null)
     : [];
-  const monthlyPnl = fundsMonthly.reduce((s,d)=>s+d.monthChangeValue,0);
-  const monthlyPrevious = fundsMonthly.reduce((s,d)=>s+(d.valueTotal-d.monthChangeValue),0);
-  const totalPnl = selectedType === 'Fons' && fundsMonthly.length
-    ? monthlyPnl
+  const weeklyPnl = fundsWeekly.reduce((s,d)=>s+d.periodChangeValue,0);
+  const weeklyPrevious = fundsWeekly.reduce((s,d)=>s+(d.valueTotal-d.periodChangeValue),0);
+  const totalPnl = (selectedType === 'Fons' || selectedType === 'R. Fixa') && fundsWeekly.length
+    ? weeklyPnl
     : investedVal - totalCost;
-  const totalPnlPct = selectedType === 'Fons' && fundsMonthly.length
-    ? (monthlyPrevious ? monthlyPnl/monthlyPrevious*100 : 0)
+  const totalPnlPct = (selectedType === 'Fons' || selectedType === 'R. Fixa') && fundsWeekly.length
+    ? (weeklyPrevious ? weeklyPnl/weeklyPrevious*100 : 0)
     : (totalCost ? totalPnl/totalCost*100 : 0);
   const periodSummary=(type,cardId,valueId,pctId)=>{
     const positions=allD.filter(d=>d.type===type&&d.periodChangeValue!=null&&d.periodChangePct!=null);
@@ -1444,7 +1511,9 @@ function render(){
     valueEl.textContent=`${approximate?'≈ ':''}${change>=0?'+':''}${f(change,0)} €`;
     valueEl.className='val '+cls(change);
     const pctEl=document.getElementById(pctId);
-    pctEl.textContent=changePct!=null?`${changePct>=0?'+':''}${changePct.toFixed(2)}% · ${positions.length} pos.`:'—';
+    const refs=[...new Set(positions.map(d=>d.periodReferenceDate).filter(Boolean))];
+    const refText=(type==='Fons'||type==='R. Fixa')&&refs.length?` · ref. ${refs.join(' / ')}`:"";
+    pctEl.textContent=changePct!=null?`${changePct>=0?'+':''}${fixed(changePct,2)}% · ${positions.length} pos.${refText}`:'—';
     pctEl.className='pct '+(changePct!=null?cls(changePct):'');
   };
   document.getElementById("k_cost").textContent = f(totalCost,0)+' €';
@@ -1452,19 +1521,20 @@ function render(){
   document.getElementById("k_val_period").textContent = `Valoració a ${asOf}`;
   document.getElementById("k_cash_period").textContent = `A ${asOf}`;
   document.getElementById("k_total_period").textContent = `A ${asOf}`;
-  document.getElementById("k_pnl_period").textContent = selectedType === 'Fons'
-    ? 'Mes fins avui'
+  document.getElementById("k_pnl_period").textContent = selectedType === 'Fons' || selectedType === 'R. Fixa'
+    ? 'Darrera setmana · REF SETMANAL'
     : "Des de l’1/1/26";
-  document.getElementById("k_pnlp_period").textContent = selectedType === 'Fons'
-    ? 'Mes fins avui'
+  document.getElementById("k_pnlp_period").textContent = selectedType === 'Fons' || selectedType === 'R. Fixa'
+    ? 'Darrera setmana · REF SETMANAL'
     : "Des de l’1/1/26";
   const kVal=document.getElementById("k_val"); kVal.textContent=f(investedVal,0)+' €'; kVal.className='val '+cls(totalPnl);
   document.getElementById("k_cash").textContent=f(cashValue,0)+' €';
   document.getElementById("k_total").textContent=f(totalVal,0)+' €';
   const kPnl=document.getElementById("k_pnl"); kPnl.textContent=(totalPnl>=0?'+':'')+f(totalPnl,0)+' €'; kPnl.className='val '+cls(totalPnl);
-  const kPnlp=document.getElementById("k_pnlp"); kPnlp.textContent=(totalPnlPct>=0?'+':'')+totalPnlPct.toFixed(2)+'%'; kPnlp.className='val '+cls(totalPnl);
+  const kPnlp=document.getElementById("k_pnlp"); kPnlp.textContent=(totalPnlPct>=0?'+':'')+fixed(totalPnlPct,2)+'%'; kPnlp.className='val '+cls(totalPnl);
   periodSummary('ETF','k_day_card','k_day','k_dayp');
-  periodSummary('Fons','k_week_card','k_week','k_weekp');
+  document.querySelector('#k_week_card .lab').textContent=selectedType==='R. Fixa'?'R. Fixa · setmana':'Fons · setmana';
+  periodSummary(weeklyType,'k_week_card','k_week','k_weekp');
 
   const terWeighted=weightedAverage(r,d=>d.ter);
   document.querySelectorAll(".scenario-horizon").forEach(el=>el.textContent="· "+HZ[hz]);
@@ -1484,14 +1554,15 @@ function render(){
   setScenarioKpi("k3",portfolio?.central);
   setScenarioKpi("k6",portfolio?.upper);
   const method=document.getElementById("scenario-method");
-  method.dataset.coverage=portfolio?portfolio.coverage.toFixed(1):"0";
+  method.dataset.coverage=portfolio?fixed(portfolio.coverage,1,"0"):"0";
   method.querySelector("summary").textContent=portfolio
-    ? `Com llegir aquests escenaris · ${portfolio.volatility.toFixed(1)}% d'oscil·lació anual estimada · ${portfolio.coverage.toFixed(0)}% cobert`
+    ? `Com llegir aquests escenaris · ${fixed(portfolio.volatility,1,"n/d")}% d'oscil·lació anual estimada · ${fixed(portfolio.coverage,0,"n/d")}% cobert`
     : "Com llegir aquests escenaris";
   renderScenarioMethod(portfolio,r,investedVal,totalVal);
-  document.getElementById("k5").textContent=terWeighted!=null?terWeighted.toFixed(2)+"%":"—";
+  document.getElementById("k5").textContent=terWeighted!=null?fixed(terWeighted,2)+"%":"—";
   renderRankings(r);
   chart(r); sim(r);
+  renderRiskScenarios();
 }
 
 function scrollToPosition(ticker) {
@@ -1544,7 +1615,7 @@ function renderRankings(r) {
 
   const renderItem = (d, type) => {
     const cleanTicker = d.ticker.split('.')[0];
-    const formattedChange = (d.periodChangePct >= 0 ? "+" : "") + d.periodChangePct.toFixed(2) + "%";
+  const formattedChange = (d.periodChangePct >= 0 ? "+" : "") + fixed(d.periodChangePct,2) + "%";
     const logoUrl = `https://assets.parqet.com/logos/symbol/${cleanTicker}?format=png`;
 
     return `
@@ -1652,7 +1723,7 @@ const CLASS_META={
 function assetClass(d){
   const g=d.scenario?.group||"";
   if(g.startsWith("fixed_income")) return "rf";
-  if(g==="blockchain_equity") return "cripto";
+  if(g==="blockchain_equity"||g==="crypto") return "cripto";
   if(g==="us_equity"||g==="us_growth") return "rvus";
   if(g==="em_equity") return "rvem";
   if(g==="developed_ex_us"||g==="europe_thematic") return "rveu";
@@ -1674,7 +1745,7 @@ document.addEventListener("click",e=>{
   if(q) obreAnalisiAlXat(q);
 });
 
-const pct2=v=>(v>=0?"+":"")+v.toFixed(2)+"%";
+const pct2=v=>(Number.isFinite(Number(v))?(Number(v)>=0?"+":"")+fixed(v,2):"n/d");
 
 function insights(visible){
   const held=(visible||[]).filter(d=>Number.isFinite(d.valueTotal)&&d.valueTotal>0);
@@ -1715,16 +1786,16 @@ function cardConcentration(held,total,w){
     const p=w(d);
     return `<div class="crow">
       <div class="ck" title="${esc(d.name)}">${esc(d.ticker)}</div>
-      <div class="cb"><i style="width:${(p/max*100).toFixed(1)}%"></i></div>
-      <div class="cv">${p.toFixed(1)}%</div>
+      <div class="cb"><i style="width:${fixed(p/max*100,1,"0")}%"></i></div>
+      <div class="cv">${fixed(p,1)}%</div>
     </div>`;
   }).join("");
 
   const narr = `<b>Concentració ${nivell.t}.</b> Les ${top.length} posicions principals sumen el
-    <b>${topShare.toFixed(1)}%</b> del valor de la selecció. La més gran és
-    <b>${esc(sorted[0].ticker)}</b> amb un ${max.toFixed(1)}%${sorted[1]?`, seguida de <b>${esc(sorted[1].ticker)}</b> amb un ${w(sorted[1]).toFixed(1)}%`:""}.
+    <b>${fixed(topShare,1)}%</b> del valor de la selecció. La més gran és
+    <b>${esc(sorted[0].ticker)}</b> amb un ${fixed(max,1)}%${sorted[1]?`, seguida de <b>${esc(sorted[1].ticker)}</b> amb un ${fixed(w(sorted[1]),1)}%`:""}.
     Encara que hi hagi ${held.length} línies obertes, la distribució de pesos equival a una cartera de
-    <b>${effectiu.toFixed(1)} posicions</b> de mida idèntica: aquesta és la diversificació efectiva real,
+    <b>${fixed(effectiu,1)} posicions</b> de mida idèntica: aquesta és la diversificació efectiva real,
     no el recompte de productes.`;
 
   document.getElementById("ic-conc").innerHTML=`
@@ -1733,8 +1804,8 @@ function cardConcentration(held,total,w){
     <div class="icard-body">
       <div>${bars}
         <div class="cmeta">
-          <div><strong class="${nivell.c}">${topShare.toFixed(1)}%</strong>top ${top.length}</div>
-          <div><strong>${effectiu.toFixed(1)}</strong>posicions efectives</div>
+          <div><strong class="${nivell.c}">${fixed(topShare,1)}%</strong>top ${top.length}</div>
+          <div><strong>${fixed(effectiu,1)}</strong>posicions efectives</div>
           <div><strong>${f(hhi,0)}</strong>índex HHI</div>
         </div>
       </div>
@@ -1745,8 +1816,8 @@ function cardConcentration(held,total,w){
       </div>
     </div>
     ${questionsHtml([
-      `Quina diversificació real m'aporta ${sorted[0].ticker}, que ja pesa un ${max.toFixed(1)}% de la cartera?`,
-      `Com puc reduir el pes de les 5 principals posicions (${topShare.toFixed(1)}% del total) sense desestabilitzar la cartera ni generar tributació innecessària?`
+      `Quina diversificació real m'aporta ${sorted[0].ticker}, que ja pesa un ${fixed(max,1)}% de la cartera?`,
+      `Com puc reduir el pes de les 5 principals posicions (${fixed(topShare,1)}% del total) sense desestabilitzar la cartera ni generar tributació innecessària?`
     ])}`;
 }
 
@@ -2123,7 +2194,10 @@ function calculateProposal() {
   const cashTargetPct = cashReserve[wizAnswers.horizon]?.[wizAnswers.risk] ?? 10;
   const cashTargetValue = totalVal * cashTargetPct / 100;
 
-  // 1. Renda fixa (CREAND RF)
+  // 1. Renda fixa o monetari: prioritzem el fons defensiu que existeix a la cartera.
+  const defensiveFundTicker = D.some(d => d.ticker === 'GROUPAMA TRESORERIE' && Number(d.valueTotal) > 0)
+    ? 'GROUPAMA TRESORERIE'
+    : 'CREAND RF';
   let rf = 0;
   if (wizAnswers.risk === 'conservador') {
     rf = wizAnswers.horizon === 'curt' ? 65 : 45;
@@ -2193,10 +2267,10 @@ function calculateProposal() {
     target['VG GLOBAL'] = global;
     target['VG EM'] = em;
     target['VG SMALL'] = small;
-    target['CREAND RF'] = rf;
+    target[defensiveFundTicker] = rf;
     target['POLAR HC'] = hcShare;
   } else {
-    target['CREAND RF'] = rf;
+    target[defensiveFundTicker] = rf;
     target['POLAR HC'] = hcShare;
     
     target['VG GLOBAL'] = global * 0.80;
@@ -2523,7 +2597,7 @@ function renderMarketSentimentCard(){
   const level=sentiment.level||'unknown';
   const components=(sentiment.components||[]).map(component=>`<div class="macro-sentiment-component"><div><b>${esc(component.label)}</b><span>${esc(sentimentComponentValue(component))}${component.date?` · ${esc(shortDate(component.date))}`:''}</span></div><em class="real-status ${levelForClass(component.level)}">${esc(macroStatusLabel[component.level]||component.level)}</em></div>`).join('');
   const sourceKeys=['vix','sp500','hyOas','gpr'];
-  const sources=sourceKeys.map(key=>macroSeries(key)).filter(Boolean).map(source=>`<a href="${source.url}" target="_blank" rel="noreferrer">${esc(source.source)} · sèrie ${esc(source.id)}</a>`).join(' · ');
+  const sources=sourceKeys.map(key=>macroSeries(key)).filter(Boolean).map(source=>{const url=safeUrl(source.url); return url?`<a href="${url}" target="_blank" rel="noreferrer">${esc(source.source)} · sèrie ${esc(source.id)}</a>`:`${esc(source.source)} · sèrie ${esc(source.id)}`;}).join(' · ');
   return `<article class="macro-real-card macro-sentiment-card"><div class="macro-real-head"><div><h3>Sentiments de mercat</h3><small class="macro-derived-label">Índex propi del dashboard · no oficial</small></div><span class="real-status ${level}">${esc(sentiment.label||macroStatusLabel[level])}</span></div><div class="macro-sentiment-score"><strong>${sentiment.score===null||sentiment.score===undefined?'n/d':`${sentiment.score}/${sentiment.maxScore}`}</strong><span>${esc(sentiment.reason)}</span></div><div class="macro-sentiment-components">${components}</div>${macroOutlookHtml(sentiment.outlook)}<details class="macro-card-guide"><summary>Què vol dir aquest índex?</summary><div class="macro-card-guide-grid"><div class="macro-card-guide-item"><b>Què combina</b><span>VIX, tendència de l’S&P 500 i Nasdaq, crèdit high yield i GPR geopolític.</span></div><div class="macro-card-guide-item"><b>Per què interessa</b><span>Resumeix si el mercat està confirmant o contradient el deteriorament dels altres blocs.</span></div><div class="macro-card-guide-item"><b>Com s’ha de llegir</b><span>Constructiu no vol dir segur i tensió no vol dir vendre. Cal mirar quins components han canviat i durant quant temps.</span></div><div class="macro-card-guide-item"><b>Limitació</b><span>És una regla de vigilància del dashboard i no compta com un bloc addicional del marcador 0/9.</span></div></div></details>${sources?`<div class="macro-source-list">${sources}</div>`:''}</article>`;
 }
 function renderSp500OutlookCard(){
@@ -2536,7 +2610,8 @@ function renderSp500OutlookCard(){
 function renderMacroContextCard(card){
   const status=macroContextStatus(card.key), source=macroSeries(card.metrics[0][0]);
   const outlook=macroData?.assessment?.outlook?.[card.key];
-  return `<article class="macro-real-card"><div class="macro-real-head"><h3>${card.title}</h3><span class="real-status ${status}">${macroContextStatusLabel[status]}</span></div><div class="macro-metrics">${card.metrics.map(([key,label])=>macroMetricHtml(key,label)).join('')}</div><p class="macro-reason"><b>Per què interessa:</b> ${esc(macroContextReason(card.key,status))}</p>${macroOutlookHtml(outlook)}${macroInfoHtml(card)}${source?`<a class="source-link" href="${source.url}" target="_blank" rel="noreferrer">${source.source} · sèrie ${source.id}</a>`:''}</article>`;
+  const sourceUrl=source&&safeUrl(source.url);
+  return `<article class="macro-real-card"><div class="macro-real-head"><h3>${esc(card.title)}</h3><span class="real-status ${status}">${esc(macroContextStatusLabel[status])}</span></div><div class="macro-metrics">${card.metrics.map(([key,label])=>macroMetricHtml(key,label)).join('')}</div><p class="macro-reason"><b>Per què interessa:</b> ${esc(macroContextReason(card.key,status))}</p>${macroOutlookHtml(outlook)}${macroInfoHtml(card)}${sourceUrl?`<a class="source-link" href="${sourceUrl}" target="_blank" rel="noreferrer">${esc(source.source)} · sèrie ${esc(source.id)}</a>`:''}</article>`;
 }
 function levelForClass(level){return ['ok','watch','alert','unknown'].includes(level)?level:'unknown';}
 function combinedMacroStatus(key){
@@ -2561,13 +2636,44 @@ function renderRealMacro(){
   document.getElementById('macro-refresh').onclick=()=>carregaMacro(true); renderMacroChart();
   renderMacroExposure();
 }
-const MACRO_RISK={BLKC:100,XAID:86,CNDX:82,DEFS:72,BRIJ:67,XDW0:64,CSEMUS:58,'VG SMALL':55,'VG GLOBAL':35};
+const MACRO_RISK={BLKC:100,XAID:86,CNDX:82,DEFS:72,BRIJ:67,XDW0:64,CSEMUS:58,'VG SMALL':55,'VG PACIFIC':48,'VG EUROPE':45,'FIDELITY S&P500':42,IUES:42,'VG EM':55,'VG GLOBAL':35,'POLAR HC':45,ADS:46,ADBE:62,PEP:38,ZTS:50,TAP:40,'CREAND RF':15,'EVLI CORP BOND':18,'PICTET ST CORP':15,'AMUNDI ST CORP':14,'GROUPAMA TRESORERIE':8,BTC:100,GOLD:25};
 function renderMacroExposure(){
   const el=document.getElementById('macro-exposure-list'); if(!el) return;
   const positions=D.filter(d=>MACRO_RISK[d.ticker]!==undefined && Number(d.valueTotal)>0).sort((a,b)=>(MACRO_RISK[b.ticker]*b.valueTotal)-(MACRO_RISK[a.ticker]*a.valueTotal));
   if(!positions.length){el.innerHTML='<div style="color:var(--dim);font-size:12px">No hi ha dades de cartera disponibles per calcular l’exposició.</div>';return;}
   const total=D.reduce((sum,d)=>sum+(Number(d.valueTotal)||0),0);
   el.innerHTML=positions.map(d=>{const risk=MACRO_RISK[d.ticker], share=total?d.valueTotal/total*100:0, label=risk>=80?'Molt alta':risk>=60?'Alta':risk>=45?'Mitjana':'Baixa'; return `<div class="exposure-item"><b>${esc(d.ticker)}</b><div class="bar"><i style="width:${risk}%"></i></div><span class="val" title="Pes cartera: ${f(share,1)}%">${label} · ${f(share,1)}%</span></div>`;}).join('');
+}
+const MIDTERM_MAP={
+  'XAID':['Molt alta','Growth i IA: sensible a tipus, liquiditat i revisions d’inversió.','high'],'BLKC':['Molt alta','Beta i sentiment: pot amplificar moviments de risc.','high'],'CNDX':['Alta','Growth EUA: múltiple sensible a tipus i dòlar.','high'],'VG SMALL':['Alta','Small caps: més exposició al cicle i al finançament domèstic.','high'],'CSEMUS':['Alta','Small caps desenvolupades: cicle i liquiditat.','high'],'IUES':['Mitjana','EUA ampli: impacte de mercat, però més diversificat.','medium'],'VG GLOBAL':['Mitjana','Exposició global: absorbeix part del xoc i conserva EUA.','medium'],'XDW0':['Mitjana','Cíclic global: depèn de creixement, energia i comerç.','medium'],'DEFS':['Baixa-mitjana','Defensa europea: més dependent de pressupostos europeus que del Congrés EUA.','low'],'INFR':['Baixa-mitjana','Infraestructures: pot patir tipus, però és menys sensible al sentiment.','low'],'EUDI':['Baixa','Desenvolupats ex-EUA: diversifica el risc polític nord-americà.','low'],'EVLI CORP BOND':['Baixa','Renda fixa curta: risc de crèdit i tipus més acotat, no nul.','low'],'PICTET ST CORP':['Baixa','Renda fixa curta investment grade: coixí relatiu, no garantia.','low'],'AMUNDI ST CORP':['Baixa','Durada curta: menys sensibilitat al moviment del Treasury.','low'],'CREAND RF':['Baixa','Renda fixa: revisar durada i crèdit reals abans d’usar-la com a refugi.','low'],'GROUPAMA TRESORERIE':['Baixa','Fons monetari EUR de durada molt curta: risc de tipus acotat, però no és un dipòsit garantit.','low']
+};
+function renderMidtermScenario(){
+  const tbody=document.getElementById('midterms-positions'), meta=document.getElementById('midterms-meta'); if(!tbody||!meta) return;
+  if(!D.length){tbody.innerHTML='<tr><td colspan="4">No hi ha dades de cartera disponibles.</td></tr>';meta.textContent='La sensibilitat es mostrarà quan es carregui la cartera.';return;}
+  const total=D.reduce((sum,p)=>sum+(Number(p.valueTotal)||0),0);
+  const rows=D.filter(p=>Number(p.valueTotal)>0).map(p=>{const item=MIDTERM_MAP[p.ticker]||['No determinada','Sense mapa específic: revisar exposició geogràfica i sectorial.','medium'];return {...p,item,weight:total?Number(p.valueTotal)/total*100:0};}).sort((a,b)=>b.weight-a.weight);
+  tbody.innerHTML=rows.map(p=>`<tr><td><b>${esc(p.ticker)}</b><br><span class="sub">${esc(p.name||p.cat||'')}</span></td><td>${p.weight.toFixed(1)}%</td><td><span class="election-sensitivity ${p.item[2]}">${esc(p.item[0])}</span></td><td>${esc(p.item[1])}</td></tr>`).join('');
+  const high=rows.filter(p=>p.item[2]==='high').reduce((sum,p)=>sum+p.weight,0), medium=rows.filter(p=>p.item[2]==='medium').reduce((sum,p)=>sum+p.weight,0);
+  meta.textContent=`Pes cartografiat: ${rows.reduce((sum,p)=>sum+p.weight,0).toFixed(1)}% · sensibilitat alta: ${high.toFixed(1)}% · mitjana o no determinada: ${medium.toFixed(1)}% o més. Pesos sobre el patrimoni total disponible.`;
+}
+
+function renderRiskScenarios(){
+  const summary=document.getElementById('risk-summary'), stress=document.getElementById('stress-grid'), tbody=document.getElementById('risk-positions'), method=document.getElementById('risk-method');
+  if(!summary||!stress||!tbody) return;
+  const held=D.filter(p=>Number(p.valueTotal)>0), total=held.reduce((s,p)=>s+Number(p.valueTotal),0);
+  if(!total){summary.innerHTML='<div class="risk-foot">No hi ha dades de cartera disponibles.</div>';stress.innerHTML='';tbody.innerHTML='';return;}
+  const weight=p=>Number(p.valueTotal)/total*100;
+  const classes={rvus:'Renda variable EUA',rveu:'Europa/desenvolupats',rvem:'Emergents',rvglob:'Global/sectorial',cripto:'Cripto',rf:'Renda fixa',altres:'Sense classificar'};
+  const classWeights={}; held.forEach(p=>{const k=assetClass(p);classWeights[k]=(classWeights[k]||0)+weight(p);});
+  const rv=Object.entries(classWeights).filter(([k])=>k.startsWith('rv')||k==='cripto').reduce((s,[,v])=>s+v,0), rf=classWeights.rf||0;
+  const sorted=[...held].sort((a,b)=>b.valueTotal-a.valueTotal), top5=sorted.slice(0,5).reduce((s,p)=>s+weight(p),0), hhi=sorted.reduce((s,p)=>s+weight(p)**2,0), effective=hhi?10000/hhi:0;
+  const portfolio=portfolioScenario(held), scenarioLoss=portfolio?Math.min(0,portfolio.lower):null;
+  summary.innerHTML=`<div><b>Renda variable</b><strong>${rv.toFixed(1)}%</strong>del valor invertit</div><div><b>Renda fixa</b><strong>${rf.toFixed(1)}%</strong>coixí potencial, no garantia</div><div><b>Top 5</b><strong>${top5.toFixed(1)}%</strong>concentració per valor</div><div><b>Diversificació efectiva</b><strong>${effective.toFixed(1)}</strong>posicions equivalents</div><div><b>P10 ${HZ[hz]}</b><strong>${scenarioLoss===null?'N/D':pc(scenarioLoss)}</strong>${scenarioLoss===null?'sense cobertura suficient':'escenari advers documentat'}</div>`;
+  const cases=[['Caiguda suau','−10%',10],['Correcció','−20%',20],['Estrès sever','−30%',30]];
+  stress.innerHTML=cases.map(([label,pct,shock])=>{const loss=-(rv/100)*shock,totalLoss=total*loss/100;return `<article class="stress-card"><h3>${label} · renda variable ${pct}</h3><div class="stress-loss">${pc(loss)} · ${f(totalLoss,0)} €</div><p>Supòsit mecànic: només cau la part classificada com a renda variable o cripto; la renda fixa queda plana.</p></article>`;}).join('');
+  const low=held.filter(p=>p.scenario?.confidence==='baixa').reduce((s,p)=>s+Number(p.valueTotal),0)/total*100;
+  method.textContent=`Càlcul sobre ${held.length} posicions i ${f(total,0)} €. Cobertura d’escenaris: ${portfolio?fixed(portfolio.coverage,0,"n/d"):0}%. ${fixed(low,0,"0")}% del valor usa proxies de confiança baixa. No hi ha historial diari suficient per calcular volatilitat observada, VaR o correlacions empíriques; aquests escenaris no els substitueixen.`;
+  tbody.innerHTML=sorted.map(p=>{const w=weight(p), k=assetClass(p), adverse=p.scenario?.values?.[hz]?.[0], loss=-(w/100)*((k==='rf'?0:20)); const level=w>=25?'high':w>=10?'medium':'low'; return `<tr><td><b>${esc(p.ticker)}</b><br><span class="sub">${esc(p.name||'')}</span></td><td>${w.toFixed(1)}%</td><td>${esc(classes[k]||k)}</td><td>${adverse===undefined?'N/D':pc(adverse)}</td><td class="neg">${pc(loss)} · ${f(total*loss/100,0)} €</td></tr>`;}).join('');
 }
 function renderMacroChart(){
   const canvas=document.getElementById('macro-real-chart'); if(!canvas||!macroData||typeof Chart==='undefined') return; const hy=macroSeries('hyOas'), curve=macroSeries('curve'); if(!hy||!curve) return;
@@ -2582,6 +2688,26 @@ async function carregaMacro(force=false){
 }
 renderRealMacro();
 
+const FUND_VALUATIONS=[
+  {isin:'ES0146309002',name:'HOR,VAL.INT,',exposure:'—',weight:'0%',investment:'0 €',price:'223,10',rating:'5*****',risk:'4',cost:'1,86%',volatility:'N/D',drawdown:'N/D',return5:'N/D',beta:'N/D',role:'No inclòs'},
+  {isin:'ES011261001',name:'AZVALOR INTAL',exposure:'—',weight:'0%',investment:'0 €',price:'350,31',rating:'4****',risk:'5',cost:'1,89%',volatility:'N/D',drawdown:'N/D',return5:'N/D',beta:'N/D',role:'No inclòs'},
+  {isin:'ES0119199000',name:'COBAS',exposure:'—',weight:'0%',investment:'0 €',price:'200,15',rating:'5*****',risk:'4',cost:'1,62%',volatility:'N/D',drawdown:'N/D',return5:'N/D',beta:'N/D',role:'No inclòs'},
+  {isin:'LU1078120166',name:'KEMPEN',exposure:'—',weight:'0%',investment:'0 €',price:'65,21',rating:'4****',risk:'6',cost:'1,75%',volatility:'N/D',drawdown:'N/D',return5:'N/D',beta:'N/D',role:'No inclòs'},
+  {isin:'IE00B42LF923',name:'VANGUARD',exposure:'R.V.GLOB.CAP.PEQUE,',weight:'10%',investment:'100.000 €',price:'N/D',rating:'4****',risk:'4',cost:'0,30%',volatility:'19,23%',drawdown:'-28,42%',return5:'8,41%',beta:'1,08',role:'Proposta'},
+  {isin:'IE00BYX5MX67',name:'FIDELITY S&P 500',exposure:'R.V.USA CAP GR.BLEND',weight:'40%',investment:'400.000 €',price:'16,61',rating:'4****',risk:'4',cost:'0,10%',volatility:'14,76%',drawdown:'-15,52%',return5:'13,09%',beta:'0,98',role:'Proposta'},
+  {isin:'IE0007987690',name:'VANG.EUR.ST.IND.',exposure:'R.V.EUR.GRAN BLEND',weight:'20%',investment:'200.000 €',price:'382,94',rating:'4****',risk:'4',cost:'0,12%',volatility:'12,57%',drawdown:'-17,18%',return5:'10,14%',beta:'1,00',role:'Proposta'},
+  {isin:'IE0031786142',name:'VANG,EMER,MARK',exposure:'MSCI R.V. GLOB.EMERG,',weight:'15%',investment:'150.000 €',price:'306,38',rating:'4****',risk:'4',cost:'0,23%',volatility:'15,47%',drawdown:'-20,43%',return5:'8,97%',beta:'1,03',role:'Proposta'},
+  {isin:'IE00BFPM9P35',name:'VANG. JAPAN IND,',exposure:'R.V.JAPON CAP GRANDE',weight:'5%',investment:'50.000 €',price:'323,53',rating:'3***',risk:'4',cost:'0,12%',volatility:'13,27%',drawdown:'-16,43%',return5:'10,97%',beta:'1,01',role:'Proposta'},
+  {isin:'IE00B579F325',name:'INVESCO PHIS,GOLD',exposure:'—',weight:'0%',investment:'0 €',price:'422,35',rating:'4****',risk:'4',cost:'0,12%',volatility:'11,47%',drawdown:'-13,66%',return5:'20,16%',beta:'N/D',role:'No inclòs'}
+];
+function renderFundValuation(){
+  const target=document.getElementById('fund-valuation-cards');
+  if(!target || target.dataset.rendered==='1') return;
+  const cell=v=>v||'N/D';
+  target.innerHTML=`<div class="table-wrap"><table class="risk-table fund-valuation-table"><thead><tr><th>ISIN</th><th>Fons</th><th>Exposició</th><th>Pes</th><th>Inversió</th><th>Preu<br>18/08/26</th><th>Valoració</th><th>Risc</th><th>Comissió</th><th>Volatilitat<br>5 anys</th><th>Caiguda màx.<br>5 anys</th><th>Rendibilitat<br>5 anys</th><th>Beta</th><th>Paper</th></tr></thead><tbody>${FUND_VALUATIONS.map(x=>`<tr class="${x.role==='Proposta'?'fund-selected':''}"><td class="isin">${x.isin}</td><td><b>${x.name}</b></td><td>${cell(x.exposure)}</td><td><b>${x.weight}</b></td><td>${x.investment}</td><td>${cell(x.price)}</td><td>${x.rating}</td><td>${x.risk}</td><td>${x.cost}</td><td>${cell(x.volatility)}</td><td>${cell(x.drawdown)}</td><td>${cell(x.return5)}</td><td>${cell(x.beta)}</td><td>${x.role}</td></tr>`).join('')}</tbody></table></div>`;
+  target.dataset.rendered='1';
+}
+
 // Pestanyes. Els filtres de categoria, tipus i cerca són compartits; l'horitzó
 // només afecta els escenaris, així que s'amaga fora de la pestanya Cartera.
 function mostraPestanya(nom){
@@ -2594,12 +2720,16 @@ function mostraPestanya(nom){
   document.getElementById("tab-analisi").hidden = nom!=="analisi";
   document.getElementById("tab-noticies").hidden = nom!=="noticies";
   document.getElementById("tab-consell").hidden = nom!=="consell";
+  document.getElementById("tab-midterms").hidden = nom!=="midterms";
   document.getElementById("tab-macro").hidden = nom!=="macro";
+  document.getElementById("tab-valoracio").hidden = nom!=="valoracio";
   document.getElementById("hz").hidden = nom!=="cartera";
   // Chart.js no es redimensiona mentre el contenidor està amagat.
   if(nom==="cartera" && CH) CH.resize();
   if(nom==="noticies") carregaNoticies();
+  if(nom==="midterms") renderMidtermScenario();
   if(nom==="macro") carregaMacro();
+  if(nom==="valoracio") renderFundValuation();
 }
 
 document.querySelectorAll(".tab").forEach(b=>{
@@ -2608,6 +2738,7 @@ document.querySelectorAll(".tab").forEach(b=>{
 
 document.getElementById('refresh-news').onclick=()=>carregaNoticies();
 document.getElementById('generate-advice').onclick=()=>carregaConsell();
+document.getElementById('fund-valuation-chat').onclick=()=>obreAnalisiAlXat('Analitza directament la proposta de la pestanya «Valoració de fons» a partir de les dades de Hoja1. Compara-la amb la meva cartera actual i explica: 1) punts forts, 2) solapaments i riscos de concentració, 3) principals inconvenients, 4) què falta comprovar abans de decidir i 5) si tindria sentit estudiar algun traspàs. No inventis dades i separa clarament dades, càlculs i inferències.');
 document.getElementById('news-product').onchange=()=>carregaNoticies();
 document.getElementById('news-type').onchange=()=>carregaNoticies();
 document.getElementById('macro-refresh').onclick=()=>carregaMacro(true);
@@ -2724,7 +2855,7 @@ function md(src){
   return blocks.join("");
 }
 function inline(t){
-  return t.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+  return t.replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
           .replace(/`([^`]+)`/g,"<code>$1</code>")
           .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
           .replace(/(^|\W)\*([^*\n]+)\*/g,"$1<em>$2</em>");
@@ -2796,7 +2927,7 @@ async function enviar(){
 
   let acc="";
   try{
-    const r=await fetch("/api/chat",{
+    const r=await apiFetch("/api/chat",{
       method:"POST",
       headers:{"Content-Type":"application/json"},
       body:JSON.stringify({messages:hist,estat:estatActual()})

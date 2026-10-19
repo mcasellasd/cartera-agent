@@ -1,0 +1,6 @@
+{
+  "posicions": [
+    { "ticker": "DEMO-GLOBAL", "shares": 10, "costPrice": 100, "costTotal": 1000 },
+    { "ticker": "DEMO-BOND", "shares": 20, "costPrice": 50, "costTotal": 1000 }
+  ]
+}

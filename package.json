@@ -7,15 +7,14 @@
     "start": "node server.js",
     "dev": "node --watch server.js",
     "macro:refresh": "node scripts/update-macro-cache.js",
-    "test": "node scenario-model.test.js && node macro-store.test.js && node sheet-store.test.js && node --check server.js"
+    "test": "node scenario-model.test.js && node macro-store.test.js && node sheet-store.test.js && node security.test.js && node --check server.js"
   },
   "engines": {
     "node": ">=20"
   },
   "dependencies": {
-    "dotenv": "^16.4.5",
-    "express": "^4.19.2",
-    "xlsx": "^0.18.5"
+    "dotenv": "16.6.1",
+    "express": "4.22.2"
   },
   "private": true
 }

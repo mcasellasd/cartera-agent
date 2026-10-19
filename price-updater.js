@@ -59,6 +59,11 @@ const PRICE_SOURCES = {
     isin:  'IE00B3K83P04',
     slug:  'Polar_Capital_Funds_Plc_Polar_Capital_Healthcare_Opportunities_Fund' // verificat via cerca
   },
+  'GROUPAMA TRESORERIE': {
+    source: 'finect',
+    isin:  'FR0013314234',
+    slug:  'Groupama_tresorerie_nc' // el fallback per ISIN cobreix variants de classe
+  },
   'CREAND RF': {
     source: 'finect',
     isin:  'ES0174013021',

@@ -1,23 +1,29 @@
-// Lectura de la cartera des d'una Google Sheet publicada per enllaç.
-// No necessita credencials: la protecció continua sent la del dashboard.
+// Lectura de la cartera des de la Google Sheet publicada que alimentava el
+// dashboard funcional. La protecció continua sent la del dashboard.
 
+const crypto = require('crypto');
 const SHEET_ID = process.env.GOOGLE_SHEET_ID || '1ZoEGd6xfuPpzpPRa1w2zGY9UstQ1vupSM2PKa88ralE';
-const HISTORICAL_SHEET_ID = process.env.HISTORICAL_SHEET_ID || '1wgEWZ9vcP6o6rZR8EKKGSOWhmmzWLpfxQfQ2hi_4L3E';
 const CACHE_MS = 60 * 1000;
 
 const TABS = {
-  ldm: { name: 'RESUM BROKER LDM', range: 'A1:M25' },
-  xcb: { name: 'RESUM BROKER XCB', range: 'A1:M12' },
-  fons: { name: 'RESUM FONS ANDORRA', range: 'A1:M10' },
-  fixedIncome: { name: 'RENTA FIXA', range: 'A1:N10' },
-  cash: { name: 'TR.REPLUBIC:LDM', range: 'H133' },
-  transactions: { name: 'TR.REPLUBIC:LDM', range: 'A1:M180' },
-  historicalFixedIncome: { name: 'Hoja1', range: 'BK1:CF16' }
+  ldm: { name: 'RESUM BROKER LDM', range: 'A1:M25', hasHeader: true },
+  xcb: { name: 'RESUM BROKER XCB', range: 'A1:M12', hasHeader: true },
+  fons: { name: 'RESUM FONS ANDORRA', range: 'A1:M10', hasHeader: true },
+  fixedIncome: { name: 'RENTA FIXA', range: 'A1:N10', hasHeader: true },
+  cash: { name: 'TR.REPUBLIC LDM', range: 'H2:H987', hasHeader: false },
+  transactions: { name: 'TR.REPUBLIC LDM', range: 'A1:M180', hasHeader: true },
 };
 
 const USD_ETFS = new Set(['BLKC', 'XAID', 'XMME', 'BRIJ', 'XDW0']);
 
 const ASSETS = {
+  'Adobe Inc': { ticker: 'ADBE', type: 'Acció', cat: 'Tecnologia EUA' },
+  'Molson Coors Beverage Co Class B': { ticker: 'TAP', type: 'Acció', cat: 'Consum bàsic' },
+  'adidas AG': { ticker: 'ADS', type: 'Acció', cat: 'Consum discrecional Europa' },
+  'PepsiCo Inc': { ticker: 'PEP', type: 'Acció', cat: 'Consum bàsic' },
+  'Zoetis Inc': { ticker: 'ZTS', type: 'Acció', cat: 'Salut EUA' },
+  'BTC': { ticker: 'BTC', type: 'Cripto', cat: 'Cripto' },
+  'ETF Physical Gold': { ticker: 'GOLD', type: 'ETF', cat: 'Or' },
   'ETF BLOCKCHAIN BLKC': { ticker: 'BLKC', type: 'ETF' },
   'SWX:CSEMUS-EUR': { ticker: 'CSEMUS', type: 'ETF' },
   'ETF EUROPE DEFENS DEFS': { ticker: 'DEFS', type: 'ETF' },
@@ -32,22 +38,20 @@ const ASSETS = {
 };
 
 const EXCLUDED_ASSETS = new Set([
-  'Adobe Inc',
-  'Molson Coors Beverage Co Class B',
   'Amadeus',
-  'Puig Brands SA',
-  'Ebro Foods SA',
-  'Italian Sea Group SpA',
-  'adidas AG',
   'Repsol SA',
   'Viscofan SA',
-  'PepsiCo Inc',
-  'Zoetis Inc',
-  'BTC'
+  'Puig Brands SA',
+  'Ebro Foods SA',
+  'Italian Sea Group SpA'
 ]);
 
 const FUNDS = {
+  FR0013314234: { ticker: 'GROUPAMA TRESORERIE', cat: 'Fons monetari' },
   ES0174013021: { ticker: 'CREAND RF', cat: 'Renda fixa' },
+  IE00BYX5MX67: { ticker: 'FIDELITY S&P500', cat: 'EUA large cap' },
+  IE0007987708: { ticker: 'VG EUROPE', cat: 'Europa desenvolupada' },
+  IE0007201266: { ticker: 'VG PACIFIC', cat: 'Pacífic desenvolupat' },
   IE00B3K83P04: { ticker: 'POLAR HC', cat: 'Salut' },
   IE00B03HCZ61: { ticker: 'VG GLOBAL', cat: 'Global' },
   IE0031786142: { ticker: 'VG EM', cat: 'Emergents' },
@@ -74,12 +78,23 @@ function weeklyChange(currentValue, referenceValue, reportedPct) {
   const reference = finite(referenceValue);
   const reported = finite(reportedPct);
   const changeValue = current !== null && reference !== null ? current - reference : null;
-  const changePct = reported !== null
-    ? reported * 100
-    : changeValue !== null && reference !== 0
-      ? (changeValue / reference) * 100
+  // La variació setmanal ha de partir sempre del valor REF SETMANAL.
+  // La fórmula informada a la fulla només és un fallback si falta algun import.
+  const changePct = changeValue !== null && reference !== 0
+    ? (changeValue / reference) * 100
+    : reported !== null
+      ? reported * 100
       : null;
   return { changeValue, changePct };
+}
+
+function weeklyReferenceDate(label) {
+  const match = String(label || '').match(/REF\s+SETMANAL\s+(\d{1,2}\/\d{1,2}\/\d{4})/i);
+  if (match) return match[1];
+  const parsed = parseSheetDate(label);
+  return parsed
+    ? `${String(parsed.getDate()).padStart(2, '0')}/${String(parsed.getMonth() + 1).padStart(2, '0')}/${parsed.getFullYear()}`
+    : null;
 }
 
 function money(valueToCheck) {
@@ -136,34 +151,101 @@ function parseGviz(text) {
   return payload.table.rows || [];
 }
 
-async function fetchTab(tab, sheetId = SHEET_ID) {
-  const query = new URLSearchParams({
-    tqx: 'out:json',
-    sheet: tab.name,
-    range: tab.range
+let googleAccessToken = null;
+let googleAccessTokenExpiresAt = 0;
+
+function serviceAccountCredentials() {
+  const normalizePrivateKey = valueToNormalize => String(valueToNormalize || '')
+    .replace(/^['"]|['"]$/g, '')
+    .replace(/\\n/g, '\n')
+    .trim();
+  if (process.env.GOOGLE_SERVICE_ACCOUNT_JSON) {
+    try {
+      const parsed = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON);
+      const privateKey = normalizePrivateKey(parsed.private_key);
+      if (parsed.client_email && /^-----BEGIN [A-Z ]+-----/.test(privateKey)) {
+        return { client_email: parsed.client_email, private_key: privateKey };
+      }
+    } catch {
+      // Prova la configuració separada de sota.
+    }
+  }
+  const privateKey = normalizePrivateKey(process.env.GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY);
+  if (process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL && /^-----BEGIN [A-Z ]+-----/.test(privateKey)) {
+    return {
+      client_email: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
+      private_key: privateKey
+    };
+  }
+  return null;
+}
+
+function base64urlJson(valueToEncode) {
+  return Buffer.from(JSON.stringify(valueToEncode)).toString('base64url');
+}
+
+async function fetchGoogleAccessToken() {
+  const credentials = serviceAccountCredentials();
+  if (!credentials) return null;
+  if (googleAccessToken && Date.now() < googleAccessTokenExpiresAt - 60000) return googleAccessToken;
+
+  const now = Math.floor(Date.now() / 1000);
+  const header = base64urlJson({ alg: 'RS256', typ: 'JWT' });
+  const claim = base64urlJson({
+    iss: credentials.client_email,
+    scope: 'https://www.googleapis.com/auth/spreadsheets.readonly',
+    aud: 'https://oauth2.googleapis.com/token',
+    iat: now,
+    exp: now + 3600
   });
+  const unsigned = `${header}.${claim}`;
+  const signature = crypto.createSign('RSA-SHA256').update(unsigned).sign(credentials.private_key, 'base64url');
+  const assertion = `${unsigned}.${signature}`;
+  const response = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion })
+  });
+  if (!response.ok) throw new Error(`Google OAuth ha retornat HTTP ${response.status}`);
+  const payload = await response.json();
+  if (!payload.access_token) throw new Error('Google OAuth no ha retornat cap token');
+  googleAccessToken = payload.access_token;
+  googleAccessTokenExpiresAt = Date.now() + Number(payload.expires_in || 3600) * 1000;
+  return googleAccessToken;
+}
+
+function rowsFromValues(values) {
+  return (values || []).map(row => ({ c: row.map(cell => ({ v: cell })) }));
+}
+
+async function fetchTabFromSheetsApi(tab, sheetId) {
+  const token = await fetchGoogleAccessToken();
+  if (!token) return null;
+  const sheetName = tab.name.replace(/'/g, "''");
+  const range = `'${sheetName}'!${tab.range}`;
+  const url = `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/${encodeURIComponent(range)}?valueRenderOption=UNFORMATTED_VALUE&dateTimeRenderOption=FORMATTED_STRING`;
+  const response = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+  if (!response.ok) throw new Error(`Google Sheets API ha retornat HTTP ${response.status}`);
+  const payload = await response.json();
+  const values = payload.values || [];
+  return rowsFromValues(tab.hasHeader ? values.slice(1) : values);
+}
+
+async function fetchTab(tab, sheetId = SHEET_ID) {
+  const query = new URLSearchParams({ tqx: 'out:json', sheet: tab.name, range: tab.range });
   const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?${query}`;
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 12000);
 
   try {
-    const response = await fetch(url, {
-      signal: controller.signal,
-      headers: { 'User-Agent': 'cartera-dashboard/1.0' }
-    });
+    const authenticatedRows = await fetchTabFromSheetsApi(tab, sheetId);
+    if (authenticatedRows) return authenticatedRows;
+    const response = await fetch(url, { signal: controller.signal, headers: { 'User-Agent': 'cartera-dashboard/1.0' } });
     if (!response.ok) throw new Error(`Google Sheets ha retornat HTTP ${response.status}`);
     return parseGviz(await response.text());
   } finally {
     clearTimeout(timeout);
   }
-}
-
-async function fetchHistoricalInitialInvestment() {
-  return {
-    date: '2026-01-01',
-    value: 915655,
-    source: 'Capital inicial facilitat per l’usuari · 01/01/26'
-  };
 }
 
 function brokerPosition(row) {
@@ -192,7 +274,7 @@ function brokerPosition(row) {
   };
 }
 
-function fundPosition(row) {
+function fundPosition(row, { referenceLabel = '' } = {}) {
   const isin = normalizeName(value(row, 1));
   const originalName = normalizeName(value(row, 2));
   if (!isin || !originalName) return null;
@@ -200,10 +282,28 @@ function fundPosition(row) {
   const asset = FUNDS[isin];
   if (!asset) throw new Error(`Fons desconegut a la fulla: "${isin}"`);
 
-  const monthReferenceValue = finite(value(row, 8));
-  const currentValue = finite(value(row, 10)) ?? finite(value(row, 9));
+  // La pestanya viva té ara les participacions/preu actuals a E/G i el
+  // valor actual a M; mantenim el format anterior (D/F/K/L/M) per no trencar
+  // les dades històriques o les proves existents.
+  const isLatestSummaryLayout = finite(value(row, 9)) !== null
+    && finite(value(row, 10)) !== null
+    && finite(value(row, 4)) !== null
+    && finite(value(row, 6)) !== null;
+  const isCurrentLayout = finite(value(row, 12)) !== null
+    && finite(value(row, 4)) !== null
+    && finite(value(row, 6)) !== null
+    && (Math.abs(finite(value(row, 12))) > 1
+      || (finite(value(row, 12)) === 0 && finite(value(row, 11)) === 0));
+  const shares = isLatestSummaryLayout || isCurrentLayout ? finite(value(row, 4)) : finite(value(row, 3));
+  const costPrice = isLatestSummaryLayout || isCurrentLayout ? finite(value(row, 5)) : finite(value(row, 4));
+  const price = isLatestSummaryLayout || isCurrentLayout ? finite(value(row, 6)) : finite(value(row, 5));
+  const costTotal = (isLatestSummaryLayout || isCurrentLayout) && shares !== null && costPrice !== null
+    ? shares * costPrice
+    : finite(value(row, 6));
+  const monthReferenceValue = isLatestSummaryLayout ? finite(value(row, 8)) : isCurrentLayout ? finite(value(row, 10)) : finite(value(row, 8));
+  const currentValue = isLatestSummaryLayout ? finite(value(row, 9)) : isCurrentLayout ? finite(value(row, 12)) : finite(value(row, 10)) ?? finite(value(row, 9));
   const weeklyReferenceValue = finite(value(row, 11));
-  const weekly = weeklyChange(currentValue, weeklyReferenceValue, value(row, 12));
+  const weekly = weeklyChange(currentValue, isLatestSummaryLayout ? monthReferenceValue : weeklyReferenceValue, isLatestSummaryLayout || isCurrentLayout ? null : value(row, 12));
 
   return {
     ticker: asset.ticker,
@@ -211,27 +311,29 @@ function fundPosition(row) {
     isin,
     type: 'Fons',
     cat: asset.cat,
-    shares: finite(value(row, 3)),
-    costPrice: finite(value(row, 4)),
-    price: finite(value(row, 5)),
-    costTotal: finite(value(row, 6)),
+    shares,
+    costPrice,
+    price,
+    costTotal,
     valueTotal: currentValue,
-    monthChangePct: monthReferenceValue !== null && currentValue !== null
+    monthChangePct: !isLatestSummaryLayout && monthReferenceValue !== null && currentValue !== null
       ? (currentValue / monthReferenceValue - 1) * 100
       : null,
-    monthChangeValue: monthReferenceValue !== null && currentValue !== null
+    monthChangeValue: !isLatestSummaryLayout && monthReferenceValue !== null && currentValue !== null
       ? currentValue - monthReferenceValue
       : null,
-    monthPeriodLabel: 'Mes fins avui',
+    monthPeriodLabel: isLatestSummaryLayout ? null : 'Mes fins avui',
     periodChangePct: weekly.changePct,
     periodChangeValue: weekly.changeValue,
-    periodLabel: 'Setmana',
+    periodLabel: isLatestSummaryLayout ? 'Període' : 'Setmana',
+    periodReferenceLabel: referenceLabel || null,
+    periodReferenceDate: weeklyReferenceDate(referenceLabel),
     periodApproximate: false,
     cur: '€'
   };
 }
 
-function fixedIncomePosition(row) {
+function fixedIncomePosition(row, { referenceLabel = '' } = {}) {
   const isin = normalizeName(value(row, 1));
   const originalName = normalizeName(value(row, 2));
   if (!isin || !originalName) return null;
@@ -246,7 +348,7 @@ function fixedIncomePosition(row) {
     ticker: asset.ticker,
     name: originalName,
     isin,
-    type: 'Fons',
+    type: 'R. Fixa',
     cat: asset.cat,
     shares: finite(value(row, 3)),
     costPrice: finite(value(row, 4)),
@@ -256,12 +358,15 @@ function fixedIncomePosition(row) {
     periodChangePct: weekly.changePct,
     periodChangeValue: weekly.changeValue,
     periodLabel: 'Setmana',
+    periodReferenceLabel: referenceLabel || null,
+    periodReferenceDate: weeklyReferenceDate(referenceLabel),
     periodApproximate: false,
     cur: '€'
   };
 }
 
-function historicalFixedIncomePosition(row, dateColumns) {
+/* Legacy historical positions are intentionally not loaded. */
+/* function historicalFixedIncomePosition(row, dateColumns) {
   const name = normalizeName(value(row, 20));
   const isin = normalizeName(value(row, 21));
   if (!name || !isin) return null;
@@ -295,51 +400,47 @@ function historicalFixedIncomePosition(row, dateColumns) {
     cur: '€',
     date: iso(latest.date)
   };
-}
+} */
 
 async function loadSheetPortfolio({ force = false } = {}) {
   const now = Date.now();
   if (!force && memoryCache && now - memoryCacheAt < CACHE_MS) return memoryCache;
 
-  const [ldmRows, xcbRows, fundRows, fixedIncomeRows, cashRows, transactionRows, historicalFixedIncomeRows, initialInvestment] = await Promise.all([
+  const [ldmRows, xcbRows, fundRows, fixedIncomeRows, cashRows, transactionRows] = await Promise.all([
     fetchTab(TABS.ldm),
     fetchTab(TABS.xcb),
     fetchTab(TABS.fons),
     fetchTab(TABS.fixedIncome),
     fetchTab(TABS.cash),
-    fetchTab(TABS.transactions),
-    fetchTab(TABS.historicalFixedIncome, HISTORICAL_SHEET_ID),
-    fetchHistoricalInitialInvestment()
+    fetchTab(TABS.transactions)
   ]);
 
-  const historicalHeader = historicalFixedIncomeRows[0]?.c || [];
-  const historicalDateColumns = [];
-  for (let index = 0; index < 20; index += 2) {
-    const date = parseSheetDate(historicalHeader[index]?.f || value(historicalHeader, index));
-    if (date) historicalDateColumns.push({ index, date });
-  }
+  const fundReferenceLabel = normalizeName(value(fundRows[0], 11));
+  const fixedIncomeReferenceLabel = normalizeName(value(fixedIncomeRows[0], 12));
 
   const currentPositions = [
+    // Google Visualization API retorna les capçaleres a `table.cols`; `rows`
+    // ja conté només les files de dades. No s'ha d'ometre la primera fila.
     ...ldmRows.map(brokerPosition),
     ...xcbRows.map(brokerPosition),
-    ...fundRows.map(fundPosition),
-    ...fixedIncomeRows.map(fixedIncomePosition)
+    // Els fons i la renda fixa són classes separades al selector del dashboard.
+    ...fundRows.map(row => fundPosition(row, { referenceLabel: fundReferenceLabel })),
+    ...fixedIncomeRows.map(row => fixedIncomePosition(row, { referenceLabel: fixedIncomeReferenceLabel }))
   ]
     .filter(Boolean)
-    .filter(position => position.type === 'ETF' || position.type === 'Fons');
-  const currentTickers = new Set(currentPositions.map(position => position.ticker));
-  const positions = [
-    ...currentPositions,
-    ...historicalFixedIncomeRows
-      .slice(1)
-      .map(row => historicalFixedIncomePosition(row, historicalDateColumns))
-      .filter(position => position && !currentTickers.has(position.ticker))
-  ];
+    .filter(position => ['ETF', 'Fons', 'R. Fixa', 'Acció', 'Cripto'].includes(position.type))
+    .filter(position => position.valueTotal !== null && position.valueTotal > 0);
+  const cashRowsValue = [...cashRows].reverse()
+    .map(row => value(row, 0))
+    .map(money)
+    .find(item => item !== null) ?? null;
+  const positions = currentPositions;
 
   const configuredCashValue = finite(process.env.CASH_VALUE_EUR);
-  const sheetCashValue = finite(value(cashRows[0], 0));
-  const cashValue = configuredCashValue ?? sheetCashValue;
-  if (cashValue === null) throw new Error('La cel·la TR.REPLUBIC:LDM!H133 no conté un saldo d’efectiu vàlid');
+  // Google retorna H133 amb el format visible europeu, per exemple
+  // «60.122,08 €»; money() el converteix sense perdre decimals.
+  const cashValue = configuredCashValue ?? cashRowsValue;
+  if (cashValue === null) throw new Error('La pestanya TR.REPUBLIC LDM no conté cap saldo d’efectiu vàlid');
 
   const tickers = positions.map(position => position.ticker);
   if (new Set(tickers).size !== tickers.length) {
@@ -353,7 +454,6 @@ async function loadSheetPortfolio({ force = false } = {}) {
     syncedAt: new Date().toISOString(),
     source: 'Google Sheets'
   };
-  memoryCache.initialInvestment = initialInvestment;
   memoryCacheAt = now;
   return memoryCache;
 }

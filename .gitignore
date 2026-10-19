@@ -6,11 +6,17 @@
 *.pem
 
 # Dades privades reals (imports, saldos, identificadors)
+data/portfolio.json
+data/transactions.json
+data/settings.json
 data/portfolio.local.json
 data/privat/
+data/private/
+data/*.private.*
 
 node_modules/
 npm-debug.log*
 .DS_Store
 .vercel
 .env*
+scratch/

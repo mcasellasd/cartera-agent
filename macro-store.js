@@ -1,7 +1,6 @@
 // Dades macro de fonts oficials via FRED. El dashboard les tracta com a dades
 // de vigilància: conserva la data de cada observació i no omple buits.
 
-const XLSX = require('xlsx');
 const fs = require('fs');
 const path = require('path');
 
@@ -211,17 +210,10 @@ async function limitedMap(entries, limit, worker) {
 }
 
 async function downloadGpr() {
-  const response = await fetch('https://www.matteoiacoviello.com/gpr_files/data_gpr_daily_recent.xls', {
-    headers: { 'user-agent': 'cartera-agent/1.0' }, signal: AbortSignal.timeout(process.env.VERCEL ? 8000 : 20000)
-  });
-  if (!response.ok) throw new Error(`GPR: HTTP ${response.status}`);
-  const workbook = XLSX.read(Buffer.from(await response.arrayBuffer()), { type: 'buffer' });
-  const rows = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]], { header: 1, defval: null });
-  return rows.slice(1).filter(row => /^\d{8}$/.test(String(row[0])) && Number.isFinite(Number(row[6]))).map(row => ({
-    date: `${String(row[0]).slice(0, 4)}-${String(row[0]).slice(4, 6)}-${String(row[0]).slice(6, 8)}`,
-    value: Number(row[6]),
-    raw: Number(row[2])
-  }));
+  // El proveïdor només ofereix un XLS binari i el parser SheetJS CE no té una
+  // via npm mantinguda. Mantenim aquesta dimensió com a N/D fins que hi hagi
+  // un parser mantingut o un procés d’ingesta validat fora de l’aplicació.
+  return [];
 }
 
 function makeSeries(key, values) {

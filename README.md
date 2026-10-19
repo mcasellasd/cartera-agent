@@ -17,7 +17,7 @@ cp .env.example .env      # a Windows: copy .env.example .env
 Obre el fitxer `.env` amb qualsevol editor de text i posa-hi la teva clau d'OpenAI:
 
 ```
-OPENAI_API_KEY=sk-la-teva-clau-real
+OPENAI_API_KEY=<configura-a-Vercel-o-localment>
 OPENAI_MODEL=gpt-5.6-terra
 DASHBOARD_PASSWORD=una-contrasenya-llarga
 AUTH_SECRET=un-secret-aleatori-de-com-a-minim-32-caracters
@@ -41,15 +41,17 @@ codi anterior per facilitar el desenvolupament. En un desplegament de Vercel,
 
 El projecte ja inclou la configuració de desplegament. Abans de desplegar:
 
-1. Comparteix la Google Sheet amb permís de lectura per enllaç.
+1. Comparteix la Google Sheet amb el compte de servei configurat, només amb permís de lectura.
 2. A **Settings → Environment Variables**, configura `DASHBOARD_PASSWORD`,
    `AUTH_SECRET`, `OPENAI_API_KEY` i `OPENAI_MODEL`. Si vols substituir el
-    saldo d'efectiu de la cel·la `TR.REPLUBIC:LDM!H133`, configura també
+    saldo d'efectiu de la darrera fila de la columna H de `TR.REPUBLIC LDM`, configura també
     `CASH_VALUE_EUR` com a override explícit.
 3. Torna a desplegar el projecte.
 
-El botó **Sincronitza fulla** força una lectura nova de les tres pestanyes
-resum. Si canvies de document, configura `GOOGLE_SHEET_ID` a Vercel.
+El botó **Sincronitza fulla** força una lectura nova de les pestanyes resum,
+la renda fixa i el saldo de Trade Republic. Si canvies de document, configura
+`GOOGLE_SHEET_ID` a Vercel. Les accions, BTC i l'or que constin al resum del
+broker també es carreguen; les accions històriques venudes continuen excloses.
 
 Les pestanyes de broker incorporen a K:M el tancament anterior i la variació
 diària dels ETF. `RESUM FONS ANDORRA` usa K:M per comparar el valor actual amb
@@ -88,6 +90,17 @@ Les participacions, costos i valors actuals venen de les pestanyes `RESUM
 BROKER LDM`, `RESUM BROKER XCB` i `RESUM FONS ANDORRA`. El fitxer
 `data/market_cache.json` completa metadades, mentre que
 `data/scenario_assumptions.json` conté les hipòtesis i fonts del model.
+
+## Configuració privada
+
+La cartera operativa no forma part del repositori. Comparteix les fulles només
+amb el compte de servei i configura al servidor `GOOGLE_SHEET_ID`,
+`GOOGLE_SERVICE_ACCOUNT_EMAIL`,
+`GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY`, `DASHBOARD_PASSWORD`, `AUTH_SECRET`,
+`OPENAI_API_KEY` i, si cal, `OPENAI_BASE_URL`.
+
+Els fitxers `data/*example.json` són només mostres anonimitzades. No copiïs
+dades patrimonials reals al repositori ni a les incidències de GitHub.
 
 | Camp | Què és |
 |---|---|
@@ -181,7 +194,7 @@ Si no vols que les dades surtin de l'ordinador, instal·la [Ollama](https://olla
 ```
 OPENAI_BASE_URL=http://localhost:11434/v1
 OPENAI_MODEL=qwen2.5:14b
-OPENAI_API_KEY=no-cal
+OPENAI_API_KEY=<no-cal-si-uses-un-model-local>
 ```
 
 No cal tocar cap línia de codi: Ollama exposa una API compatible. Quan arrenqui, la consola et confirmarà que està en mode local. Detalls i compromisos a [PRIVACITAT.md](PRIVACITAT.md).

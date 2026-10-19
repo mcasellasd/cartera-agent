@@ -11,6 +11,7 @@ Aquest fitxer és una base de treball per a anàlisis posteriors. Les dades de m
 | FI0008800511 | Evli Short Corporate Bond B | Evli Fund Management Company Ltd | Bons corporatius europeus de curt termini | EUR | Sí | — | Gestió 0,55%; OGC/TER 0,55–0,61% segons font i període | 31/05/2026 |
 | LU0954602750 | Pictet - EUR Short Term Corporate Bonds P | Pictet Asset Management (Europe) S.A. | Bons corporatius EUR curt termini | EUR | Sí | 2/7 | Costos corrents 0,70%; gestió 0,90%; custòdia 0,10%; subscripció màx. 5%; reemborsament màx. 1% | 19/06/2026 / 30/06/2026 |
 | LU1706854152 | Amundi S.F. - Diversified Short-Term Bond Select A EUR | Amundi Luxembourg S.A. / Amundi Asset Management | Bons eurozona + monetari, duració curta | EUR | Sí | 2/7 | Gestió i costos administratius 0,80%; costos de transacció 0,80%; entrada màx. 5%; sortida màx. 0% | 31/05/2026 |
+| FR0013314234 | Groupama Trésorerie NC | Groupama Asset Management | Monetari EUR / €STR | EUR | Sí | — | Gestió directa 0,55%; costos operatius i altres serveis 0,03% segons reporting oficial; confirmar costos vigents de la classe | 26/02/2026 |
 
 ## 1. FI0008800511 — Evli Short Corporate Bond B
 

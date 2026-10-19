@@ -569,6 +569,23 @@
     },
     "note": "<b>L'única exposició pura a salut de la cartera</b> (VG GLOBAL en té ~9% però no és prioritat). Catalitzadors: envelliment poblacional global, oncologia, GLP-1 (Ozempic, Mounjaro) i IA en diagnòstic. TER 1,11% és el més alt — es justifica si el gestor actiu supera el benchmark. <b>Risc</b>: regulació de preus als EUA (risc polític), competència de genèrics. Guany actual: +7.576 € (+8,1%). Si el cost de gestió no es justifica amb alpha, un ETF de salut a 0,35% seria alternativa millor."
   },
+  "GROUPAMA TRESORERIE": {
+    "name": "Groupama Trésorerie NC",
+    "isin": "FR0013314234",
+    "type": "Fons",
+    "cat": "Fons monetari",
+    "cur": "€",
+    "price": 111.21,
+    "date": "2026-09-06",
+    "lo": null,
+    "hi": null,
+    "y1": null,
+    "ter": 0.58,
+    "aum": "8.427,57 M (26/02/2026)",
+    "bucket": "curt",
+    "ex": { "rendafixa": 100 },
+    "note": "Fons monetari en euros, de capitalització i referenciat a €STR. La fitxa oficial de Groupama informa de comissió directa de gestió del 0,55% i costos operatius i altres serveis del 0,03%; el 0,58% és una aproximació de treball, no una dada independent de TER. Durada molt curta i risc de tipus acotat, però no és un dipòsit garantit."
+  },
   "EVLI CORP BOND": {
     "name": "Evli Short Corporate Bond B",
     "isin": "FI0008800511",

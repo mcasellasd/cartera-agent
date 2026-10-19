@@ -1,6 +1,7 @@
 // server.js — proxy local cap a l'API d'OpenAI + servidor del dashboard.
 // La clau d'API viu només aquí (fitxer .env) i mai arriba al navegador.
 
+require('dotenv').config({ path: '.env.local' });
 require('dotenv').config();
 
 const express = require('express');
@@ -19,14 +20,12 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const MODEL = process.env.OPENAI_MODEL || 'gpt-5.6-luna';
 const API_KEY = process.env.OPENAI_API_KEY;
-const IS_VERCEL = Boolean(process.env.VERCEL);
-const DASHBOARD_PASSWORD = process.env.DASHBOARD_PASSWORD || (IS_VERCEL ? '' : '4545');
-const AUTH_SECRET = process.env.AUTH_SECRET || (
-  IS_VERCEL
-    ? ''
-    : crypto.createHash('sha256').update(`cartera-local:${DASHBOARD_PASSWORD}`).digest('hex')
-);
+const IS_VERCEL = Boolean(process.env.VERCEL && process.env.VERCEL_URL);
+const DASHBOARD_PASSWORD = process.env.DASHBOARD_PASSWORD || '';
+const AUTH_SECRET = process.env.AUTH_SECRET || '';
+const COOKIE_SECURE = IS_VERCEL || process.env.NODE_ENV === 'production' || process.env.COOKIE_SECURE === 'true';
 const SESSION_COOKIE = 'cartera_session';
+const CSRF_COOKIE = 'cartera_csrf';
 const SESSION_MAX_AGE_SECONDS = 12 * 60 * 60;
 
 // Endpoint compatible amb l'API d'OpenAI. Canviant-lo pots apuntar a un model
@@ -39,24 +38,29 @@ app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'DENY');
   // El dashboard actual és un únic HTML amb JavaScript inline.
-  res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.openai.com;");
+  res.setHeader('Content-Security-Policy', "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.openai.com;");
+  res.setHeader('Referrer-Policy', 'same-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   next();
 });
 
 // Limitador de freqüència senzill en memòria (rate limiter de 0 dependències)
 const ipRequests = new Map();
 setInterval(() => ipRequests.clear(), 60000);
-function rateLimit(req, res, next) {
+function rateLimit(max = 60) {
+  return (req, res, next) => {
   const ip = req.ip || req.headers['x-forwarded-for'] || req.socket.remoteAddress;
-  const count = (ipRequests.get(ip) || 0) + 1;
-  ipRequests.set(ip, count);
-  if (count > 60) {
+  const key = `${req.path}:${ip}`;
+  const count = (ipRequests.get(key) || 0) + 1;
+  ipRequests.set(key, count);
+  if (count > max) {
     return res.status(429).json({ error: 'Massa peticions. Si us plau, espera un minut.', code: 'RATE_LIMIT_EXCEEDED' });
   }
   next();
+  };
 }
 
-app.use(express.json({ limit: '1mb' }));
+app.use(express.json({ limit: Infinity }));
 
 // ---------------------------------------------------------------------------
 // Autenticació
@@ -85,6 +89,20 @@ function parseCookies(req) {
           : [decodeURIComponent(part.slice(0, idx)), decodeURIComponent(part.slice(idx + 1))];
       })
   );
+}
+
+function setCsrfCookie(res, token = crypto.randomBytes(32).toString('base64url')) {
+  res.setHeader('Set-Cookie', `${CSRF_COOKIE}=${encodeURIComponent(token)}; SameSite=Strict; Path=/; Max-Age=${SESSION_MAX_AGE_SECONDS}${COOKIE_SECURE ? '; Secure' : ''}`);
+  return token;
+}
+
+function csrfProtection(req, res, next) {
+  const cookies = parseCookies(req);
+  const supplied = req.get('x-csrf-token');
+  if (!cookies[CSRF_COOKIE] || !supplied || !safeEqual(cookies[CSRF_COOKIE], supplied)) {
+    return res.status(403).json({ error: 'Token CSRF no vàlid.', code: 'CSRF_FAILED' });
+  }
+  next();
 }
 
 function createSessionToken() {
@@ -116,7 +134,7 @@ function requireAuth(req, res, next) {
   next();
 }
 
-app.post('/api/login', rateLimit, (req, res) => {
+app.post('/api/login', rateLimit(10), (req, res) => {
   if (!authConfigured()) {
     return res.status(503).json({
       error: 'L’accés encara no està configurat al servidor.',
@@ -128,23 +146,26 @@ app.post('/api/login', rateLimit, (req, res) => {
     return res.status(401).json({ error: 'Contrasenya incorrecta.', code: 'INVALID_PASSWORD' });
   }
 
-  const secure = IS_VERCEL || req.secure;
+  const secure = COOKIE_SECURE || req.secure;
   res.setHeader(
     'Set-Cookie',
-    `${SESSION_COOKIE}=${encodeURIComponent(createSessionToken())}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${SESSION_MAX_AGE_SECONDS}${secure ? '; Secure' : ''}`
+    `${SESSION_COOKIE}=${encodeURIComponent(createSessionToken())}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${SESSION_MAX_AGE_SECONDS}${secure ? '; Secure' : ''}`,
+    `${CSRF_COOKIE}=${encodeURIComponent(crypto.randomBytes(32).toString('base64url'))}; SameSite=Strict; Path=/; Max-Age=${SESSION_MAX_AGE_SECONDS}${secure ? '; Secure' : ''}`
   );
   res.json({ ok: true });
 });
 
 app.get('/api/session', (req, res) => {
+  const cookies = parseCookies(req);
+  if (!cookies[CSRF_COOKIE]) setCsrfCookie(res);
   res.json({
-    authenticated: validSessionToken(parseCookies(req)[SESSION_COOKIE]),
+    authenticated: validSessionToken(cookies[SESSION_COOKIE]),
     configured: authConfigured()
   });
 });
 
-app.post('/api/logout', (req, res) => {
-  res.setHeader('Set-Cookie', `${SESSION_COOKIE}=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0${IS_VERCEL ? '; Secure' : ''}`);
+app.post('/api/logout', csrfProtection, (req, res) => {
+  res.setHeader('Set-Cookie', `${SESSION_COOKIE}=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0${COOKIE_SECURE ? '; Secure' : ''}`);
   res.json({ ok: true });
 });
 
@@ -165,7 +186,7 @@ function validaCartera(data) {
   if (!data.posicions || !Array.isArray(data.posicions)) throw new Error('Manca la llista de posicions');
   data.posicions.forEach((d, idx) => {
     if (!d.ticker || typeof d.ticker !== 'string') throw new Error(`Posició #${idx}: falta el ticker`);
-    if (!d.type || !['Fons', 'ETF'].includes(d.type)) throw new Error(`Posició ${d.ticker}: tipus no vàlid ("${d.type}")`);
+    if (!d.type || !['Fons', 'ETF', 'R. Fixa', 'Acció', 'Cripto'].includes(d.type)) throw new Error(`Posició ${d.ticker}: tipus no vàlid ("${d.type}")`);
   });
   return data;
 }
@@ -175,10 +196,14 @@ function creaNotaEscenari(scenario) {
     return 'No hi ha prou informació per construir un escenari documentat per a aquesta posició.';
   }
 
+  const fixed = (valueToFormat, decimals) => Number.isFinite(Number(valueToFormat))
+    ? Number(valueToFormat).toFixed(decimals)
+    : 'n/d';
+
   return [
     '<b>Distribució orientativa, no predicció.</b>',
-    `Retorn estructural central net del TER: <b>${scenario.annualReturnNet.toFixed(2)}% anual</b>.`,
-    `Hipòtesi de volatilitat: <b>${scenario.annualVolatility.toFixed(1)}% anual</b>.`,
+    `Retorn estructural central net del TER: <b>${fixed(scenario.annualReturnNet, 2)}% anual</b>.`,
+    `Hipòtesi de volatilitat: <b>${fixed(scenario.annualVolatility, 1)}% anual</b>.`,
     `Confiança del proxy: <b>${scenario.confidence}</b>.`,
     scenario.basis,
     'P10 no és la pèrdua màxima i P90 no és un objectiu de preu.'
@@ -208,8 +233,13 @@ function carregaRecercaFons() {
 }
 
 async function carregaCartera({ force = false } = {}) {
-  const settingsRaw = fs.readFileSync(path.join(__dirname, 'data', 'settings.json'), 'utf8');
-  const settings = JSON.parse(settingsRaw);
+  let settings = { meta: {}, exLabels: {}, exColors: {}, duplicats: [] };
+  try {
+    const settingsRaw = fs.readFileSync(path.join(__dirname, 'data', 'settings.json'), 'utf8');
+    settings = JSON.parse(settingsRaw);
+  } catch {
+    // Les dades operatives són privades i arriben de Google Sheets.
+  }
   const marketRaw = fs.readFileSync(path.join(__dirname, 'data', 'market_cache.json'), 'utf8');
   const market = JSON.parse(marketRaw);
   const scenarioAssumptions = loadScenarioAssumptions();
@@ -237,6 +267,8 @@ async function carregaCartera({ force = false } = {}) {
       periodChangePct: p.periodChangePct,
       periodChangeValue: p.periodChangeValue,
       periodLabel: p.periodLabel,
+      periodReferenceLabel: p.periodReferenceLabel,
+      periodReferenceDate: p.periodReferenceDate,
       periodApproximate: p.periodApproximate,
       date: sheet.syncedAt.slice(0, 10),
       ter: m.ter !== undefined ? m.ter : null,
@@ -255,7 +287,6 @@ async function carregaCartera({ force = false } = {}) {
       actualitzat: sheet.syncedAt,
       source: sheet.source,
       cashValue: sheet.cashValue || 0,
-      initialInvestment: sheet.initialInvestment || null,
       initialInvestmentByType: sheet.initialInvestmentByType || {},
       scenarios: scenarioMetadata(scenarioAssumptions)
     },
@@ -581,6 +612,19 @@ function netejaHtml(s) {
   return String(s || '').replace(/<[^>]+>/g, '');
 }
 
+const PROPOSTA_VALORACIO_FONS = [
+  { isin: 'ES0146309002', nom: 'HOR,VAL.INT,', exposicio: null, pes: 0, inversio: 0, preu: 223.10, valoracio: '5*****', risc: 4, comissio: 1.86 },
+  { isin: 'ES011261001', nom: 'AZVALOR INTAL', exposicio: null, pes: 0, inversio: 0, preu: 350.31, valoracio: '4****', risc: 5, comissio: 1.89 },
+  { isin: 'ES0119199000', nom: 'COBAS', exposicio: null, pes: 0, inversio: 0, preu: 200.15, valoracio: '5*****', risc: 4, comissio: 1.62 },
+  { isin: 'LU1078120166', nom: 'KEMPEN', exposicio: null, pes: 0, inversio: 0, preu: 65.21, valoracio: '4****', risc: 6, comissio: 1.75 },
+  { isin: 'IE00B42LF923', nom: 'VANGUARD', exposicio: 'R.V.GLOB.CAP.PEQUE,', pes: 10, inversio: 100000, preu: null, valoracio: '4****', risc: 4, comissio: 0.30, volatilitat5: 19.23, caigudaMax5: -28.42, rendibilitat5: 8.41, beta5: 1.08 },
+  { isin: 'IE00BYX5MX67', nom: 'FIDELITY S&P 500', exposicio: 'R.V.USA CAP GR.BLEND', pes: 40, inversio: 400000, preu: 16.61, valoracio: '4****', risc: 4, comissio: 0.10, volatilitat5: 14.76, caigudaMax5: -15.52, rendibilitat5: 13.09, beta5: 0.98 },
+  { isin: 'IE0007987690', nom: 'VANG.EUR.ST.IND.', exposicio: 'R.V.EUR.GRAN BLEND', pes: 20, inversio: 200000, preu: 382.94, valoracio: '4****', risc: 4, comissio: 0.12, volatilitat5: 12.57, caigudaMax5: -17.18, rendibilitat5: 10.14, beta5: 1.00 },
+  { isin: 'IE0031786142', nom: 'VANG,EMER,MARK', exposicio: 'MSCI R.V. GLOB.EMERG,', pes: 15, inversio: 150000, preu: 306.38, valoracio: '4****', risc: 4, comissio: 0.23, volatilitat5: 15.47, caigudaMax5: -20.43, rendibilitat5: 8.97, beta5: 1.03 },
+  { isin: 'IE00BFPM9P35', nom: 'VANG. JAPAN IND,', exposicio: 'R.V.JAPON CAP GRANDE', pes: 5, inversio: 50000, preu: 323.53, valoracio: '3***', risc: 4, comissio: 0.12, volatilitat5: 13.27, caigudaMax5: -16.43, rendibilitat5: 10.97, beta5: 1.01 },
+  { isin: 'IE00B579F325', nom: 'INVESCO PHIS,GOLD', exposicio: null, pes: 0, inversio: 0, preu: 422.35, valoracio: '4****', risc: 4, comissio: 0.12, volatilitat5: 11.47, caigudaMax5: -13.66, rendibilitat5: 20.16 }
+];
+
 async function construeixContextJSON() {
   const p = await carregaCartera();
   return JSON.stringify({
@@ -622,7 +666,15 @@ async function construeixContextJSON() {
       a: x.a,
       b: x.b,
       descripcio: netejaHtml(x.t || '')
-    }))
+    })),
+    proposta_valoracio_fons: {
+      font: 'Google Sheets · 11736YiG5SqgqJHzGN2uFyz4qDEPuWzANxF8CBrBDrmo · Hoja1',
+      capitalReferencia: 1000000,
+      totalInvertit: 900000,
+      liquidNoAssignat: 100000,
+      observacions: '18/08/2026',
+      fons: PROPOSTA_VALORACIO_FONS
+    }
   }, null, 2);
 }
 
@@ -751,7 +803,16 @@ function preparaContextMacro(macro) {
   };
 }
 
-const MACRO_POSITION_RISK = { BLKC: 100, XAID: 86, CNDX: 82, DEFS: 72, BRIJ: 67, XDW0: 64, CSEMUS: 58, 'VG SMALL': 55, 'VG GLOBAL': 35 };
+// Escala qualitativa relativa dins la cartera, no beta ni pèrdua esperada.
+// Inclou els fons nous que provenen de RESUM FONS ANDORRA.
+const MACRO_POSITION_RISK = {
+  BLKC: 100, XAID: 86, CNDX: 82, DEFS: 72, BRIJ: 67, XDW0: 64,
+  CSEMUS: 58, 'VG SMALL': 55, 'VG PACIFIC': 48, 'VG EUROPE': 45,
+  'FIDELITY S&P500': 42, IUES: 42, 'VG EM': 55, 'VG GLOBAL': 35,
+  'POLAR HC': 45, ADS: 46, ADBE: 62, PEP: 38, ZTS: 50, TAP: 40,
+  'CREAND RF': 15, 'EVLI CORP BOND': 18, 'PICTET ST CORP': 15,
+  'AMUNDI ST CORP': 14, 'GROUPAMA TRESORERIE': 8, BTC: 100, GOLD: 25
+};
 function preparaSensibilitatMacro(posicions) {
   const total = posicions.reduce((sum, position) => sum + (Number(position.valueTotal) || 0), 0);
   return posicions.filter(position => MACRO_POSITION_RISK[position.ticker] !== undefined && Number(position.valueTotal) > 0)
@@ -858,7 +919,7 @@ async function generaConsellMercats() {
     positionsCount: (cartera.posicions || []).length
   };
   const exposure = calculaExposicioConsell(cartera.posicions, cashValue);
-  const portfolio = (cartera.posicions || []).map(position => ({
+    const portfolio = (cartera.posicions || []).map(position => ({
     ticker: position.ticker,
     name: position.name,
     type: position.type,
@@ -973,7 +1034,7 @@ async function generaConsellMercats() {
 }
 
 function preparaHistorial(messages) {
-  const validats = messages
+  return messages
     .filter(m =>
       m &&
       ['user', 'assistant'].includes(m.role) &&
@@ -981,21 +1042,9 @@ function preparaHistorial(messages) {
     )
     .map(m => ({
       role: m.role,
-      content: m.content.trim().slice(0, 6000)
+      content: m.content.trim()
     }))
     .filter(m => m.content);
-
-  const seleccionats = [];
-  let total = 0;
-  const LIMIT = 30000;
-
-  for (const m of [...validats].reverse()) {
-    if (total + m.content.length > LIMIT) break;
-    seleccionats.push(m);
-    total += m.content.length;
-  }
-
-  return seleccionats.reverse();
 }
 
 const DEVELOPER_PROMPT = `
@@ -1059,6 +1108,19 @@ Prioritat en cas de discrepància:
 Si dues dades materials són incompatibles, exposa la discrepància.
 
 # Regles sobre productes
+
+## Pestanya «Valoració de fons»
+
+- La proposta de la pestanya està disponible al camp
+  proposta_valoracio_fons del context. Quan l'usuari hi faci referència,
+  utilitza aquestes dades directament i no diguis que no pots veure la pestanya.
+- Distingeix sempre la proposta de Hoja1 de la composició actual de la
+  cartera. La proposta inclou 1.000.000 € de capital de referència, 900.000 €
+  invertits i 100.000 € líquids no assignats.
+- Els pesos són: 10% IE00B42LF923, 40% IE00BYX5MX67, 20% IE0007987690,
+  15% IE0031786142 i 5% IE00BFPM9P35. Els altres fons de la taula tenen pes 0%.
+- Les dades històriques de la proposta tenen data 18/08/2026. No les presentis
+  com a dades actuals i no completis camps buits amb informació inventada.
 
 ## Fons d'inversió
 
@@ -1140,23 +1202,13 @@ No facis preàmbuls ni repeteixis advertiments genèrics.
 
 app.get('/api/health', async (req, res) => {
   try {
-    const cartera = await carregaCartera();
-    res.json({
-      ok: true,
-      model: MODEL,
-      endpoint: BASE_URL,
-      local: ES_LOCAL,
-      web: !ES_LOCAL,
-      clau: ES_LOCAL ? 'no cal (model local)' : (API_KEY ? 'configurada' : 'FALTA'),
-      posicions: cartera.posicions.length,
-      storage: 'google-sheets'
-    });
+    res.json({ ok: true });
   } catch (e) {
     res.status(500).json({ error: e.message });
   }
 });
 
-app.get('/api/macro', rateLimit, async (req, res) => {
+app.get('/api/macro', rateLimit(30), async (req, res) => {
   try {
     const force = req.query.refresh === '1' || req.query.refresh === 'true';
     res.json(await loadMacro({ force }));
@@ -1173,7 +1225,7 @@ app.get('/api/portfolio', async (req, res) => {
   }
 });
 
-app.post('/api/advice', rateLimit, async (req, res) => {
+app.post('/api/advice', rateLimit(10), csrfProtection, async (req, res) => {
   const body = req.body && typeof req.body === 'object' ? req.body : {};
   if (body.horizon && body.horizon !== 'strategic_tactical') {
     return res.status(400).json({ error: 'Horitzó de consell no vàlid.' });
@@ -1471,7 +1523,7 @@ ${serialitzaEstat(estat)}
 let ultimaActualitzacioPreus = 0;
 const COOLDOWN_PREUS_MS = 10 * 1000;
 
-app.post('/api/update-prices', rateLimit, async (req, res) => {
+app.post('/api/update-prices', rateLimit(6), csrfProtection, async (req, res) => {
   const ara = Date.now();
   const segonsRestants = Math.ceil((COOLDOWN_PREUS_MS - (ara - ultimaActualitzacioPreus)) / 1000);
 
@@ -1672,7 +1724,7 @@ async function carregaNoticiesDirectes(posicions) {
   return { articles: matched, sourcesUsed: sourceIds.size };
 }
 
-app.get('/api/news', rateLimit, async (req, res) => {
+app.get('/api/news', rateLimit(20), async (req, res) => {
   try {
     const cartera = await carregaCartera();
     const requested = String(req.query.tickers || '').split(',').map(v => v.trim()).filter(Boolean);
@@ -1705,7 +1757,7 @@ app.get('/api/news', rateLimit, async (req, res) => {
   }
 });
 
-app.post('/api/chat', rateLimit, async (req, res) => {
+app.post('/api/chat', csrfProtection, async (req, res) => {
   if (!API_KEY && !ES_LOCAL) {
     return res.status(500).json({
       error: "Falta la clau de l'API. Si us plau, configura-la al fitxer .env."
@@ -1713,10 +1765,6 @@ app.post('/api/chat', rateLimit, async (req, res) => {
   }
 
   const { messages, estat } = req.body || {};
-  if (!Array.isArray(messages) || !messages.length) {
-    return res.status(400).json({ error: 'Cal enviar un array de missatges.' });
-  }
-
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 60000);
 
