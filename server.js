@@ -82,11 +82,14 @@ function parseCookies(req) {
       .split(';')
       .map(part => part.trim())
       .filter(Boolean)
-      .map(part => {
+      .flatMap(part => {
         const idx = part.indexOf('=');
-        return idx === -1
-          ? [decodeURIComponent(part), '']
-          : [decodeURIComponent(part.slice(0, idx)), decodeURIComponent(part.slice(idx + 1))];
+        if (idx === -1) return [];
+        try {
+          return [[decodeURIComponent(part.slice(0, idx)), decodeURIComponent(part.slice(idx + 1))]];
+        } catch {
+          return [];
+        }
       })
   );
 }
@@ -169,13 +172,24 @@ app.post('/api/logout', csrfProtection, (req, res) => {
   res.json({ ok: true });
 });
 
-// La interfície és estàtica. Les dades de cartera i les accions queden protegides;
-// el marcador macro només conté sèries públiques i es pot consultar sense sessió.
+// El marcador macro només conté sèries públiques.
 app.use('/api', (req, res, next) => {
   if (req.path === '/macro') return next();
   return requireAuth(req, res, next);
 });
-app.use(express.static(path.join(__dirname, 'public')));
+const publicDir = path.join(__dirname, 'public');
+app.get('/password.html', (req, res) => {
+  res.sendFile(path.join(publicDir, 'password.html'));
+});
+
+const dashboardFiles = express.static(publicDir, { cacheControl: false, etag: false, lastModified: false });
+app.use((req, res, next) => {
+  if (req.path === '/api' || req.path.startsWith('/api/')) return next();
+
+  res.setHeader('Cache-Control', 'private, no-store');
+  if (!validSessionToken(parseCookies(req)[SESSION_COOKIE])) return res.redirect('/password.html');
+  return dashboardFiles(req, res, next);
+});
 
 // ---------------------------------------------------------------------------
 // Validació i context de la cartera per a l'agent
