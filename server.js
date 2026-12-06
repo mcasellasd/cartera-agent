@@ -20,11 +20,11 @@ const PORT = process.env.PORT || 3000;
 const MODEL = process.env.OPENAI_MODEL || 'gpt-5.6-luna';
 const API_KEY = process.env.OPENAI_API_KEY;
 const IS_VERCEL = Boolean(process.env.VERCEL);
-const DASHBOARD_PASSWORD = process.env.DASHBOARD_PASSWORD || (IS_VERCEL ? '' : '4545');
+const DASHBOARD_PASSWORD = process.env.DASHBOARD_PASSWORD || '';
 const AUTH_SECRET = process.env.AUTH_SECRET || (
   IS_VERCEL
     ? ''
-    : crypto.createHash('sha256').update(`cartera-local:${DASHBOARD_PASSWORD}`).digest('hex')
+    : crypto.randomBytes(32).toString('hex')
 );
 const SESSION_COOKIE = 'cartera_session';
 const SESSION_MAX_AGE_SECONDS = 12 * 60 * 60;
@@ -72,19 +72,12 @@ function safeEqual(a, b) {
   return left.length === right.length && crypto.timingSafeEqual(left, right);
 }
 
-function parseCookies(req) {
-  return Object.fromEntries(
-    String(req.headers.cookie || '')
-      .split(';')
-      .map(part => part.trim())
-      .filter(Boolean)
-      .map(part => {
-        const idx = part.indexOf('=');
-        return idx === -1
-          ? [decodeURIComponent(part), '']
-          : [decodeURIComponent(part.slice(0, idx)), decodeURIComponent(part.slice(idx + 1))];
-      })
-  );
+function hasSession(req) {
+  const prefix = SESSION_COOKIE + '=';
+  const cookie = (req.headers.cookie || '').split(';')
+    .map(part => part.trim())
+    .find(part => part.startsWith(prefix));
+  return validSessionToken(cookie?.slice(prefix.length));
 }
 
 function createSessionToken() {
@@ -110,7 +103,7 @@ function requireAuth(req, res, next) {
     });
   }
 
-  if (!validSessionToken(parseCookies(req)[SESSION_COOKIE])) {
+  if (!hasSession(req)) {
     return res.status(401).json({ error: 'Sessió no vàlida o caducada.', code: 'UNAUTHORIZED' });
   }
   next();
@@ -138,7 +131,7 @@ app.post('/api/login', rateLimit, (req, res) => {
 
 app.get('/api/session', (req, res) => {
   res.json({
-    authenticated: validSessionToken(parseCookies(req)[SESSION_COOKIE]),
+    authenticated: hasSession(req),
     configured: authConfigured()
   });
 });
@@ -148,13 +141,24 @@ app.post('/api/logout', (req, res) => {
   res.json({ ok: true });
 });
 
-// La interfície és estàtica. Les dades de cartera i les accions queden protegides;
-// el marcador macro només conté sèries públiques i es pot consultar sense sessió.
+// El marcador macro només conté sèries públiques.
 app.use('/api', (req, res, next) => {
   if (req.path === '/macro') return next();
   return requireAuth(req, res, next);
 });
-app.use(express.static(path.join(__dirname, 'public')));
+const publicDir = path.join(__dirname, 'public');
+app.get('/password.html', (req, res) => {
+  res.sendFile(path.join(publicDir, 'password.html'));
+});
+
+const dashboardFiles = express.static(publicDir, { cacheControl: false, etag: false, lastModified: false });
+app.use((req, res, next) => {
+  if (req.path === '/api' || req.path.startsWith('/api/')) return next();
+
+  res.setHeader('Cache-Control', 'private, no-store');
+  if (!hasSession(req)) return res.redirect('/password.html');
+  return dashboardFiles(req, res, next);
+});
 
 // ---------------------------------------------------------------------------
 // Validació i context de la cartera per a l'agent
